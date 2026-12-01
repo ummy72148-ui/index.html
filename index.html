@@ -4,430 +4,701 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ICT Management Portal</title>
+<title>ICT Asset & Service Management System</title>
 
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-
-body{
-font-family:"Segoe UI",Arial,sans-serif;
-color:#1e293b;
-min-height:100vh;
-background:linear-gradient(-45deg,#dbeafe,#ede9fe,#e0f2fe,#f1f5f9,#c7d2fe);
-background-size:400% 400%;
-animation:bgFlow 16s ease infinite;
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
 }
 
-@keyframes bgFlow{
-0%{background-position:0% 50%}
-50%{background-position:100% 50%}
-100%{background-position:0% 50%}
+body {
+  min-height: 100vh;
+  color: #fff;
+  background: linear-gradient(135deg, #07152e, #102d50, #172b4d);
+  background-size: 300% 300%;
+  animation: bgFlow 12s ease infinite;
 }
 
-.sidebar{
-position:fixed;
-top:0;bottom:0;left:0;
-width:245px;
-background:linear-gradient(180deg,#101f38,#172e50,#0c1930);
-color:white;
-padding:25px 15px;
-z-index:5;
-box-shadow:5px 0 25px #10204022;
+@keyframes bgFlow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
 }
 
-.brand{font-size:22px;font-weight:bold;padding:10px;margin-bottom:30px}
-.brand span{color:#60a5fa}
-.menu-title{font-size:11px;color:#94a3b8;margin:22px 12px 10px}
-.menu button{
-display:block;width:100%;text-align:left;
-background:transparent;color:#cbd5e1;
-padding:14px;border-radius:9px;
-margin:5px 0;font-size:14px;
-transition:.3s;
-}
-.menu button:hover,.menu button.active{
-background:linear-gradient(90deg,#2563eb,#3b82f6);
-color:white;transform:translateX(4px);
+/* Robot animation background */
+.robot-background {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
 }
 
-.main{margin-left:245px;padding:30px;min-height:100vh}
-.topbar{
-display:flex;justify-content:space-between;
-align-items:center;gap:15px;margin-bottom:25px;
-}
-.topbar h2{font-size:25px}
-.profile{
-background:#ffffffd9;padding:12px 18px;
-border-radius:10px;border:1px solid #fff;
+.robot-background span {
+  position: absolute;
+  bottom: -100px;
+  font-size: 42px;
+  opacity: 0.17;
+  animation: robotFloat 18s linear infinite;
 }
 
-.welcome{
-background:linear-gradient(120deg,#102b50,#1d4ed8,#3b82f6);
-color:white;padding:32px;border-radius:17px;
-margin-bottom:25px;
-box-shadow:0 12px 30px #2563eb33;
-position:relative;overflow:hidden;
-}
-.welcome:after{
-content:"✦";
-position:absolute;right:45px;top:10px;
-font-size:100px;color:#ffffff22;
-}
-.welcome h2{margin-bottom:12px;font-size:25px}
-.welcome p{color:#dbeafe}
+.robot-background span:nth-child(1) { left: 8%; animation-delay: 0s; }
+.robot-background span:nth-child(2) { left: 25%; animation-delay: 4s; }
+.robot-background span:nth-child(3) { left: 43%; animation-delay: 8s; }
+.robot-background span:nth-child(4) { left: 62%; animation-delay: 2s; }
+.robot-background span:nth-child(5) { left: 80%; animation-delay: 6s; }
+.robot-background span:nth-child(6) { left: 92%; animation-delay: 10s; }
 
-.stats{
-display:grid;grid-template-columns:repeat(4,1fr);
-gap:17px;margin-bottom:25px;
-}
-.stat,.panel{
-background:#ffffffdf;
-backdrop-filter:blur(14px);
-border:1px solid #ffffff;
-padding:23px;border-radius:15px;
-box-shadow:0 5px 22px #1e407814;
-transition:.35s;
-}
-.stat:hover,.panel:hover{
-transform:translateY(-4px);
-box-shadow:0 12px 30px #2563eb20;
-}
-.stat p{color:#64748b;font-size:14px;margin-bottom:12px}
-.stat h2{font-size:32px;color:#2563eb}
-.stat small{color:#64748b}
-
-.page{display:none}
-.page.active{display:block;animation:fade .4s ease}
-@keyframes fade{
-from{opacity:0;transform:translateY(8px)}
-to{opacity:1;transform:translateY(0)}
+@keyframes robotFloat {
+  0% {
+    transform: translateY(0) rotate(0deg);
+  }
+  100% {
+    transform: translateY(-120vh) rotate(360deg);
+  }
 }
 
-.panel{margin-bottom:22px}
-.panel h3{margin-bottom:20px;font-size:18px}
-button{border:0;cursor:pointer}
-.action{
-background:linear-gradient(120deg,#1d4ed8,#3b82f6);
-color:white;padding:12px 20px;
-border-radius:8px;transition:.3s;
+.app {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  min-height: 100vh;
 }
-.action:hover{transform:translateY(-2px);box-shadow:0 5px 15px #2563eb44}
 
-input,select,textarea{
-width:100%;padding:12px;
-border:1px solid #dbe2ec;border-radius:8px;
-margin:8px 0 16px;font-size:14px;
-background:#fff;
+.sidebar {
+  width: 245px;
+  background: rgba(3, 13, 31, 0.92);
+  padding: 25px 15px;
+  flex-shrink: 0;
 }
-input:focus,select:focus,textarea:focus{
-outline:none;border-color:#3b82f6;
-box-shadow:0 0 0 3px #3b82f622;
+
+.logo {
+  font-size: 21px;
+  font-weight: bold;
+  text-align: center;
+  margin-bottom: 35px;
+  color: #55d6ff;
 }
-label{font-size:13px;font-weight:600}
-.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
 
-table{width:100%;border-collapse:collapse;min-width:650px}
-th,td{padding:14px;text-align:left;border-bottom:1px solid #edf0f5;font-size:13px}
-th{background:#eff6ff;color:#475569}
-.table-wrap{overflow-x:auto}
-
-.search{max-width:320px}
-.menu button:focus-visible,.action:focus-visible{outline:3px solid #93c5fd}
-
-footer{text-align:center;padding:20px;color:#64748b;font-size:12px}
-
-@media(max-width:950px){
-.stats{grid-template-columns:repeat(2,1fr)}
+.sidebar button {
+  display: block;
+  width: 100%;
+  padding: 14px;
+  margin-bottom: 10px;
+  border: none;
+  border-radius: 9px;
+  background: transparent;
+  color: white;
+  text-align: left;
+  cursor: pointer;
+  font-size: 15px;
 }
-@media(max-width:650px){
-.sidebar{position:relative;width:100%;height:auto;padding:12px}
-.brand{margin-bottom:10px}
-.menu{display:flex;overflow-x:auto;gap:5px}
-.menu-title{display:none}
-.menu button{white-space:nowrap;width:auto;min-width:max-content}
-.main{margin:0;padding:14px}
-.topbar{flex-wrap:wrap}
-.form-grid{grid-template-columns:1fr}
-.welcome{padding:22px}
+
+.sidebar button:hover,
+.sidebar button.active {
+  background: #176b9c;
+}
+
+.main {
+  flex: 1;
+  padding: 28px;
+  min-width: 0;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 28px;
+}
+
+header h1 {
+  font-size: 25px;
+}
+
+header p {
+  color: #b8d8ed;
+  margin-top: 7px;
+}
+
+.panel {
+  display: none;
+}
+
+.panel.active {
+  display: block;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 18px;
+  margin-bottom: 25px;
+}
+
+.card {
+  padding: 23px;
+  border-radius: 14px;
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.15);
+  backdrop-filter: blur(8px);
+}
+
+.card h3 {
+  color: #b8d8ed;
+  font-size: 15px;
+}
+
+.card h2 {
+  margin-top: 14px;
+  font-size: 30px;
+  color: #55d6ff;
+}
+
+.section-box {
+  background: rgba(255,255,255,0.10);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 14px;
+  padding: 22px;
+  margin-bottom: 22px;
+  backdrop-filter: blur(8px);
+}
+
+.section-box h2 {
+  margin-bottom: 20px;
+  color: #65d8ff;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 12px;
+  margin-top: 7px;
+  border: 1px solid #9bb9d0;
+  border-radius: 7px;
+  outline: none;
+  background: #f8fbff;
+  color: #172b4d;
+  font-size: 14px;
+}
+
+label {
+  display: block;
+  font-size: 14px;
+  color: #e1f1ff;
+}
+
+textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+.full {
+  grid-column: 1 / -1;
+}
+
+.primary-btn {
+  padding: 12px 22px;
+  background: #079bd0;
+  color: white;
+  border: none;
+  border-radius: 7px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.primary-btn:hover {
+  background: #0879a8;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 650px;
+}
+
+th, td {
+  padding: 12px;
+  text-align: left;
+  border-bottom: 1px solid rgba(255,255,255,0.17);
+  font-size: 14px;
+}
+
+th {
+  color: #68d9ff;
+}
+
+td select {
+  min-width: 120px;
+  margin: 0;
+}
+
+.empty {
+  color: #c4d7e8;
+  padding: 15px 0;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #b8d8ed;
+  font-size: 13px;
+}
+
+@media(max-width: 750px) {
+  .app {
+    display: block;
+  }
+
+  .sidebar {
+    width: 100%;
+    padding: 12px;
+  }
+
+  .logo {
+    margin-bottom: 12px;
+  }
+
+  .sidebar button {
+    display: inline-block;
+    width: auto;
+    margin: 3px;
+    padding: 10px;
+    font-size: 13px;
+  }
+
+  .main {
+    padding: 17px;
+  }
+
+  header h1 {
+    font-size: 20px;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .full {
+    grid-column: auto;
+  }
 }
 </style>
 </head>
 
 <body>
 
+<div class="robot-background">
+  <span>🤖</span>
+  <span>👾</span>
+  <span>🤖</span>
+  <span>🦾</span>
+  <span>🤖</span>
+  <span>👾</span>
+</div>
+
+<div class="app">
+
 <aside class="sidebar">
-<div class="brand">ICT <span>PORTAL</span></div>
+  <div class="logo">🤖 ICT MANAGEMENT</div>
 
-<div class="menu-title">MAIN MENU</div>
-<div class="menu">
-<button class="active" onclick="openPage('dashboard',this)">▦ Dashboard</button>
-<button onclick="openPage('assets',this)">▣ Asset Inventory</button>
-<button onclick="openPage('requisition',this)">＋ Service Requisition</button>
-<button onclick="openPage('tracking',this)">◷ Request Tracking</button>
-<button onclick="openPage('reports',this)">▤ Reports</button>
-</div>
-
-<div class="menu-title">SYSTEM</div>
-<div class="menu">
-<button onclick="alert('Settings will be added in the next version.')">⚙ Settings</button>
-</div>
+  <button class="active" onclick="showPanel('dashboard',this)">🏠 Dashboard</button>
+  <button onclick="showPanel('assets',this)">💻 Asset Inventory</button>
+  <button onclick="showPanel('request',this)">🛠 Service Requisition</button>
+  <button onclick="showPanel('tracking',this)">📋 Request Tracking</button>
+  <button onclick="showPanel('reports',this)">📊 Reports</button>
 </aside>
 
 <main class="main">
 
-<div class="topbar">
-<h2 id="pageTitle">Dashboard</h2>
-<div class="profile">👤 ICT Administrator</div>
-</div>
+<header>
+  <div>
+    <h1>ICT Asset & Service Management</h1>
+    <p>Organisation ICT Management Dashboard</p>
+  </div>
+  <div>⚙️ Admin Panel</div>
+</header>
 
-<!-- DASHBOARD -->
-<section id="dashboard" class="page active">
+<!-- Dashboard -->
+<section id="dashboard" class="panel active">
 
-<div class="welcome">
-<h2>Welcome to ICT Management Portal</h2>
-<p>Smart ICT Asset & Service Requisition Management System</p>
-</div>
+  <div class="cards">
+    <div class="card">
+      <h3>Total ICT Assets</h3>
+      <h2 id="totalAssets">0</h2>
+    </div>
 
-<div class="stats">
-<div class="stat"><p>Total ICT Assets</p><h2 id="totalAssets">0</h2><small>Registered equipment</small></div>
-<div class="stat"><p>Total Requests</p><h2 id="totalRequests">0</h2><small>All service requests</small></div>
-<div class="stat"><p>Pending Requests</p><h2 id="pendingRequests">0</h2><small>Waiting for service</small></div>
-<div class="stat"><p>Resolved Requests</p><h2 id="resolvedRequests">0</h2><small>Completed service</small></div>
-</div>
+    <div class="card">
+      <h3>Total Requests</h3>
+      <h2 id="totalRequests">0</h2>
+    </div>
 
-<div class="panel">
-<h3>Organization Overview</h3>
-<p><b>Organization Wings:</b> 7</p>
-<p style="margin-top:10px">Asset Management: Wing-wise | Room-wise | Employee-wise</p>
-</div>
+    <div class="card">
+      <h3>Pending Requests</h3>
+      <h2 id="pendingRequests">0</h2>
+    </div>
 
-<div class="panel">
-<h3>Recent Service Requests</h3>
-<div class="table-wrap">
-<table>
-<thead><tr><th>Ticket ID</th><th>Employee</th><th>Equipment</th><th>Status</th></tr></thead>
-<tbody id="recentRequests"></tbody>
-</table>
-</div>
-</div>
+    <div class="card">
+      <h3>Resolved Requests</h3>
+      <h2 id="resolvedRequests">0</h2>
+    </div>
+  </div>
+
+  <div class="section-box">
+    <h2>Welcome to ICT Management System</h2>
+    <p>
+      This system helps manage ICT assets wing-wise, room-wise and
+      employee-wise. Employees can submit service requisitions
+      and ICT staff can monitor request progress.
+    </p>
+  </div>
+
 </section>
 
-<!-- ASSET INVENTORY -->
-<section id="assets" class="page">
-<div class="panel">
-<h3>Add New ICT Asset</h3>
-<form id="assetForm">
-<div class="form-grid">
-<div><label>Equipment Name</label>
-<select id="assetName" required>
-<option value="">Select Equipment</option>
-<option>Desktop / CPU</option><option>Laptop</option>
-<option>Printer</option><option>Scanner</option>
-<option>Router</option><option>Other</option>
-</select></div>
+<!-- Asset Inventory -->
+<section id="assets" class="panel">
 
-<div><label>Serial Number</label><input id="serial" required></div>
+  <div class="section-box">
+    <h2>ICT Asset Inventory</h2>
 
-<div><label>Wing</label>
-<select id="wing">
-<option>Wing 1</option><option>Wing 2</option>
-<option>Wing 3</option><option>Wing 4</option>
-<option>Wing 5</option><option>Wing 6</option>
-<option>Wing 7</option>
-</select></div>
+    <form id="assetForm" class="form-grid">
 
-<div><label>Room Number</label><input id="room" required></div>
-<div><label>Employee Name</label><input id="employee"></div>
-<div><label>Asset Status</label>
-<select id="assetStatus">
-<option>Active</option><option>Damaged</option><option>Repairing</option>
-</select></div>
-</div>
-<button class="action" type="submit">Save Asset</button>
-</form>
-</div>
+      <label>Equipment Name
+        <input name="equipment" required placeholder="Computer / Printer / Scanner">
+      </label>
 
-<div class="panel">
-<h3>ICT Asset Records</h3>
-<input class="search" id="assetSearch" placeholder="Search assets..." oninput="render()">
-<div class="table-wrap">
-<table>
-<thead><tr><th>Equipment</th><th>Serial</th><th>Wing</th><th>Room</th><th>Employee</th><th>Status</th></tr></thead>
-<tbody id="assetList"></tbody>
-</table>
-</div>
-</div>
+      <label>Serial Number
+        <input name="serial" required placeholder="Enter serial number">
+      </label>
+
+      <label>Wing
+        <select name="wing" required>
+          <option value="">Select Wing</option>
+          <option>Wing 1</option>
+          <option>Wing 2</option>
+          <option>Wing 3</option>
+          <option>Wing 4</option>
+          <option>Wing 5</option>
+          <option>Wing 6</option>
+          <option>Wing 7</option>
+        </select>
+      </label>
+
+      <label>Room Number
+        <input name="room" required placeholder="Room number">
+      </label>
+
+      <label>Employee Name
+        <input name="employee" placeholder="Employee name">
+      </label>
+
+      <label>Asset Status
+        <select name="status">
+          <option>Active</option>
+          <option>Under Maintenance</option>
+          <option>Inactive</option>
+        </select>
+      </label>
+
+      <div class="full">
+        <button class="primary-btn" type="submit">+ Add Asset</button>
+      </div>
+
+    </form>
+  </div>
+
+  <div class="section-box">
+    <h2>Asset List</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Equipment</th>
+            <th>Serial</th>
+            <th>Wing</th>
+            <th>Room</th>
+            <th>Employee</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="assetTable"></tbody>
+      </table>
+    </div>
+    <p id="assetEmpty" class="empty">No assets added yet.</p>
+  </div>
+
 </section>
 
-<!-- SERVICE REQUISITION -->
-<section id="requisition" class="page">
-<div class="panel">
-<h3>Service Requisition Form</h3>
-<p style="color:#64748b;margin-bottom:20px">Submit your ICT problem to the support team.</p>
+<!-- Service Requisition -->
+<section id="request" class="panel">
 
-<form id="requestForm">
-<div class="form-grid">
-<div><label>Employee Name</label><input id="empName" required></div>
-<div><label>Employee ID</label><input id="empId" required></div>
-<div><label>Wing</label>
-<select id="reqWing">
-<option>Wing 1</option><option>Wing 2</option>
-<option>Wing 3</option><option>Wing 4</option>
-<option>Wing 5</option><option>Wing 6</option>
-<option>Wing 7</option>
-</select></div>
-<div><label>Room Number</label><input id="reqRoom" required></div>
-<div><label>Equipment</label>
-<select id="equipment">
-<option>Printer</option><option>Desktop / CPU</option>
-<option>Scanner</option><option>Internet</option>
-<option>Laptop</option><option>Other</option>
-</select></div>
-<div><label>Priority</label>
-<select id="priority">
-<option>Normal</option><option>High</option><option>Urgent</option>
-</select></div>
-</div>
+  <div class="section-box">
+    <h2>Service Requisition Form</h2>
 
-<label>Problem Description</label>
-<textarea id="problem" rows="5" placeholder="Describe your ICT problem..." required></textarea>
-<button class="action" type="submit">Submit Requisition</button>
-</form>
-</div>
+    <form id="requestForm" class="form-grid">
+
+      <label>Employee Name
+        <input name="employee" required placeholder="Enter employee name">
+      </label>
+
+      <label>Employee ID
+        <input name="employeeId" required placeholder="Employee ID">
+      </label>
+
+      <label>Wing
+        <select name="wing" required>
+          <option value="">Select Wing</option>
+          <option>Wing 1</option>
+          <option>Wing 2</option>
+          <option>Wing 3</option>
+          <option>Wing 4</option>
+          <option>Wing 5</option>
+          <option>Wing 6</option>
+          <option>Wing 7</option>
+        </select>
+      </label>
+
+      <label>Room Number
+        <input name="room" required placeholder="Room number">
+      </label>
+
+      <label>Equipment
+        <select name="equipment" required>
+          <option value="">Select Equipment</option>
+          <option>Computer</option>
+          <option>Printer</option>
+          <option>Scanner</option>
+          <option>Internet</option>
+          <option>Other</option>
+        </select>
+      </label>
+
+      <label>Priority
+        <select name="priority">
+          <option>Normal</option>
+          <option>Urgent</option>
+          <option>Critical</option>
+        </select>
+      </label>
+
+      <label class="full">Problem Description
+        <textarea name="problem" required placeholder="Describe your problem..."></textarea>
+      </label>
+
+      <div class="full">
+        <button class="primary-btn" type="submit">Submit Request</button>
+      </div>
+
+    </form>
+  </div>
+
 </section>
 
-<!-- REQUEST TRACKING -->
-<section id="tracking" class="page">
-<div class="panel">
-<h3>Service Request Tracking</h3>
-<input class="search" id="requestSearch" placeholder="Search ticket or employee..." oninput="render()">
+<!-- Request Tracking -->
+<section id="tracking" class="panel">
 
-<div class="table-wrap">
-<table>
-<thead><tr><th>Ticket ID</th><th>Employee</th><th>Wing</th><th>Equipment</th><th>Priority</th><th>Status</th></tr></thead>
-<tbody id="requestList"></tbody>
-</table>
-</div>
-</div>
+  <div class="section-box">
+    <h2>Request Tracking</h2>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Request ID</th>
+            <th>Employee</th>
+            <th>Wing</th>
+            <th>Room</th>
+            <th>Equipment</th>
+            <th>Priority</th>
+            <th>Problem</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="requestTable"></tbody>
+      </table>
+    </div>
+
+    <p id="requestEmpty" class="empty">No service requests yet.</p>
+  </div>
+
 </section>
 
-<!-- REPORTS -->
-<section id="reports" class="page">
-<div class="panel">
-<h3>ICT Management Reports</h3>
-<p>Total Assets: <b id="reportAssets">0</b></p>
-<p>Total Requests: <b id="reportRequests">0</b></p>
-<p>Pending Requests: <b id="reportPending">0</b></p>
-<p>Resolved Requests: <b id="reportResolved">0</b></p>
-<br>
-<button class="action" onclick="window.print()">Print Report</button>
-</div>
+<!-- Reports -->
+<section id="reports" class="panel">
+
+  <div class="section-box">
+    <h2>ICT Management Reports</h2>
+
+    <div class="cards">
+      <div class="card">
+        <h3>Total Assets</h3>
+        <h2 id="reportAssets">0</h2>
+      </div>
+
+      <div class="card">
+        <h3>Total Requests</h3>
+        <h2 id="reportRequests">0</h2>
+      </div>
+
+      <div class="card">
+        <h3>In Progress</h3>
+        <h2 id="reportProgress">0</h2>
+      </div>
+
+      <div class="card">
+        <h3>Closed</h3>
+        <h2 id="reportClosed">0</h2>
+      </div>
+    </div>
+
+    <button class="primary-btn" onclick="window.print()">Print Report</button>
+  </div>
+
 </section>
 
-<footer>ICT Management Portal | ICT Department</footer>
+<footer>
+  ICT Asset & Service Requisition Management System
+</footer>
+
 </main>
+</div>
 
 <script>
-let assets=JSON.parse(localStorage.getItem('assets')||'[]');
-let requests=JSON.parse(localStorage.getItem('requests')||'[]');
+let assets = JSON.parse(localStorage.getItem("ictAssets") || "[]");
+let requests = JSON.parse(localStorage.getItem("ictRequests") || "[]");
 
-function openPage(id,btn){
-document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
-document.getElementById(id).classList.add('active');
-document.querySelectorAll('.menu button').forEach(b=>b.classList.remove('active'));
-btn.classList.add('active');
-document.getElementById('pageTitle').textContent=btn.textContent.trim();
-render();
+function saveData() {
+  localStorage.setItem("ictAssets", JSON.stringify(assets));
+  localStorage.setItem("ictRequests", JSON.stringify(requests));
 }
 
-function save(){
-localStorage.setItem('assets',JSON.stringify(assets));
-localStorage.setItem('requests',JSON.stringify(requests));
+function showPanel(id, button) {
+  document.querySelectorAll(".panel").forEach(panel => {
+    panel.classList.remove("active");
+  });
+
+  document.getElementById(id).classList.add("active");
+
+  document.querySelectorAll(".sidebar button").forEach(btn => {
+    btn.classList.remove("active");
+  });
+
+  button.classList.add("active");
 }
 
-function safe(v){
-return String(v??'').replace(/[&<>"']/g,c=>({
-'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
-}[c]));
-}
+document.getElementById("assetForm").addEventListener("submit", function(e) {
+  e.preventDefault();
 
-document.getElementById('assetForm').onsubmit=function(e){
-e.preventDefault();
-assets.push({
-name:document.getElementById('assetName').value,
-serial:document.getElementById('serial').value,
-wing:document.getElementById('wing').value,
-room:document.getElementById('room').value,
-employee:document.getElementById('employee').value,
-status:document.getElementById('assetStatus').value
+  const data = Object.fromEntries(new FormData(this).entries());
+  assets.push(data);
+
+  saveData();
+  this.reset();
+  render();
+  alert("Asset added successfully!");
 });
-save();render();this.reset();
-alert('Asset saved successfully!');
-};
 
-document.getElementById('requestForm').onsubmit=function(e){
-e.preventDefault();
-requests.push({
-ticket:'ICT-'+Date.now(),
-employee:document.getElementById('empName').value,
-id:document.getElementById('empId').value,
-wing:document.getElementById('reqWing').value,
-room:document.getElementById('reqRoom').value,
-equipment:document.getElementById('equipment').value,
-priority:document.getElementById('priority').value,
-problem:document.getElementById('problem').value,
-status:'Pending'
+document.getElementById("requestForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const data = Object.fromEntries(new FormData(this).entries());
+
+  data.id = "REQ-" + Date.now().toString().slice(-7);
+  data.status = "Pending";
+  data.date = new Date().toLocaleDateString();
+
+  requests.push(data);
+
+  saveData();
+  this.reset();
+  render();
+  alert("Service request submitted successfully!");
 });
-save();render();this.reset();
-alert('Requisition submitted successfully!');
-};
 
-function updateStatus(i,v){
-requests[i].status=v;
-save();render();
+function changeStatus(index, value) {
+  requests[index].status = value;
+  saveData();
+  render();
 }
 
-function render(){
-const aq=(document.getElementById('assetSearch')?.value||'').toLowerCase();
-const rq=(document.getElementById('requestSearch')?.value||'').toLowerCase();
+function render() {
+  document.getElementById("assetTable").innerHTML = assets.map(a => `
+    <tr>
+      <td>${escapeHTML(a.equipment)}</td>
+      <td>${escapeHTML(a.serial)}</td>
+      <td>${escapeHTML(a.wing)}</td>
+      <td>${escapeHTML(a.room)}</td>
+      <td>${escapeHTML(a.employee || "-")}</td>
+      <td>${escapeHTML(a.status)}</td>
+    </tr>
+  `).join("");
 
-document.getElementById('assetList').innerHTML=assets
-.filter(a=>Object.values(a).join(' ').toLowerCase().includes(aq))
-.map(a=>`<tr>
-<td>${safe(a.name)}</td><td>${safe(a.serial)}</td>
-<td>${safe(a.wing)}</td><td>${safe(a.room)}</td>
-<td>${safe(a.employee)}</td><td>${safe(a.status)}</td>
-</tr>`).join('');
+  document.getElementById("requestTable").innerHTML = requests.map((r, i) => `
+    <tr>
+      <td>${escapeHTML(r.id)}</td>
+      <td>${escapeHTML(r.employee)} (${escapeHTML(r.employeeId)})</td>
+      <td>${escapeHTML(r.wing)}</td>
+      <td>${escapeHTML(r.room)}</td>
+      <td>${escapeHTML(r.equipment)}</td>
+      <td>${escapeHTML(r.priority)}</td>
+      <td>${escapeHTML(r.problem)}</td>
+      <td>
+        <select onchange="changeStatus(${i}, this.value)">
+          ${["Pending","In Progress","Resolved","Closed"].map(s =>
+            `<option ${r.status === s ? "selected" : ""}>${s}</option>`
+          ).join("")}
+        </select>
+      </td>
+    </tr>
+  `).join("");
 
-document.getElementById('requestList').innerHTML=requests
-.map((r,i)=>({r,i}))
-.filter(x=>Object.values(x.r).join(' ').toLowerCase().includes(rq))
-.map(({r,i})=>`<tr>
-<td>${safe(r.ticket)}</td><td>${safe(r.employee)}</td>
-<td>${safe(r.wing)}</td><td>${safe(r.equipment)}</td>
-<td>${safe(r.priority)}</td>
-<td><select onchange="updateStatus(${i},this.value)">
-${['Pending','In Progress','Resolved','Closed'].map(s=>
-`<option ${r.status===s?'selected':''}>${s}</option>`).join('')}
-</select></td>
-</tr>`).join('');
+  document.getElementById("assetEmpty").style.display =
+    assets.length ? "none" : "block";
 
-document.getElementById('recentRequests').innerHTML=requests.slice(-5).reverse()
-.map(r=>`<tr><td>${safe(r.ticket)}</td><td>${safe(r.employee)}</td>
-<td>${safe(r.equipment)}</td><td>${safe(r.status)}</td></tr>`).join('');
+  document.getElementById("requestEmpty").style.display =
+    requests.length ? "none" : "block";
 
-document.getElementById('totalAssets').textContent=assets.length;
-document.getElementById('totalRequests').textContent=requests.length;
-document.getElementById('pendingRequests').textContent=requests.filter(r=>r.status==='Pending').length;
-document.getElementById('resolvedRequests').textContent=requests.filter(r=>r.status==='Resolved').length;
+  const pending = requests.filter(r => r.status === "Pending").length;
+  const resolved = requests.filter(r => r.status === "Resolved").length;
+  const progress = requests.filter(r => r.status === "In Progress").length;
+  const closed = requests.filter(r => r.status === "Closed").length;
 
-document.getElementById('reportAssets').textContent=assets.length;
-document.getElementById('reportRequests').textContent=requests.length;
-document.getElementById('reportPending').textContent=requests.filter(r=>r.status==='Pending').length;
-document.getElementById('reportResolved').textContent=requests.filter(r=>r.status==='Resolved').length;
+  document.getElementById("totalAssets").textContent = assets.length;
+  document.getElementById("totalRequests").textContent = requests.length;
+  document.getElementById("pendingRequests").textContent = pending;
+  document.getElementById("resolvedRequests").textContent = resolved;
+
+  document.getElementById("reportAssets").textContent = assets.length;
+  document.getElementById("reportRequests").textContent = requests.length;
+  document.getElementById("reportProgress").textContent = progress;
+  document.getElementById("reportClosed").textContent = closed;
+}
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#039;"
+  })[char]);
 }
 
 render();
 </script>
+
 </body>
 </html>

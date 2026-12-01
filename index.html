@@ -1,0 +1,447 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ICT Asset Management System</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f1f5f9;
+  color: #1e293b;
+}
+
+header {
+  background: #142b4a;
+  color: white;
+  padding: 22px;
+}
+
+header h2 {
+  margin: 0;
+}
+
+header p {
+  color: #cbd5e1;
+}
+
+.container {
+  max-width: 1200px;
+  margin: auto;
+  padding: 25px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(190px,1fr));
+  gap: 18px;
+}
+
+.card {
+  background: white;
+  padding: 22px;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px #0001;
+}
+
+.card h3 {
+  font-size: 15px;
+  color: #64748b;
+}
+
+.number {
+  font-size: 32px;
+  color: #2563eb;
+  font-weight: bold;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 25px 0;
+}
+
+button {
+  background: #2563eb;
+  color: white;
+  border: none;
+  padding: 12px 18px;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #1d4ed8;
+}
+
+.section {
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+}
+
+.hidden {
+  display: none;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0 15px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+}
+
+label {
+  font-weight: bold;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 650px;
+}
+
+th, td {
+  padding: 12px;
+  border-bottom: 1px solid #e2e8f0;
+  text-align: left;
+}
+
+th {
+  background: #eaf1fa;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+.status {
+  color: #2563eb;
+  font-weight: bold;
+}
+
+@media(max-width:600px) {
+  .container { padding: 12px; }
+  .section { padding: 15px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h2>ICT Asset Management System</h2>
+  <p>ICT Department | Inventory & Service Requisition</p>
+</header>
+
+<div class="container">
+
+<h2>Admin Dashboard</h2>
+
+<div class="cards">
+
+  <div class="card">
+    <h3>Total ICT Assets</h3>
+    <div class="number" id="totalAssets">0</div>
+  </div>
+
+  <div class="card">
+    <h3>Total Requests</h3>
+    <div class="number" id="totalRequests">0</div>
+  </div>
+
+  <div class="card">
+    <h3>Pending Requests</h3>
+    <div class="number" id="pendingRequests">0</div>
+  </div>
+
+  <div class="card">
+    <h3>Resolved Requests</h3>
+    <div class="number" id="resolvedRequests">0</div>
+  </div>
+
+</div>
+
+<nav>
+  <button onclick="showPage('dashboard')">Dashboard</button>
+  <button onclick="showPage('assets')">Asset Inventory</button>
+  <button onclick="showPage('requisition')">Service Requisition</button>
+  <button onclick="showPage('requests')">Request Tracking</button>
+</nav>
+
+<!-- DASHBOARD -->
+
+<div id="dashboard" class="section">
+  <h2>Welcome to ICT Management System</h2>
+  <p>Manage all ICT equipment and service requests from one place.</p>
+  <h3>Organization Wings: 7</h3>
+  <p>Wing 1 | Wing 2 | Wing 3 | Wing 4 | Wing 5 | Wing 6 | Wing 7</p>
+</div>
+
+<!-- ASSET INVENTORY -->
+
+<div id="assets" class="section hidden">
+
+<h2>ICT Asset Inventory</h2>
+
+<form id="assetForm">
+
+<label>Equipment Name</label>
+<select id="assetName" required>
+  <option value="">Select Equipment</option>
+  <option>Desktop / CPU</option>
+  <option>Laptop</option>
+  <option>Printer</option>
+  <option>Scanner</option>
+  <option>Router</option>
+  <option>Other</option>
+</select>
+
+<label>Serial Number</label>
+<input id="serial" required>
+
+<label>Wing</label>
+<select id="wing">
+  <option>Wing 1</option>
+  <option>Wing 2</option>
+  <option>Wing 3</option>
+  <option>Wing 4</option>
+  <option>Wing 5</option>
+  <option>Wing 6</option>
+  <option>Wing 7</option>
+</select>
+
+<label>Room Number</label>
+<input id="room" required>
+
+<label>Employee Name</label>
+<input id="employee">
+
+<button type="submit">Add Asset</button>
+
+</form>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Equipment</th>
+<th>Serial</th>
+<th>Wing</th>
+<th>Room</th>
+<th>Employee</th>
+</tr>
+</thead>
+<tbody id="assetList"></tbody>
+</table>
+</div>
+
+</div>
+
+<!-- SERVICE REQUISITION -->
+
+<div id="requisition" class="section hidden">
+
+<h2>Service Requisition Form</h2>
+
+<form id="requestForm">
+
+<label>Employee Name</label>
+<input id="empName" required>
+
+<label>Employee ID</label>
+<input id="empId" required>
+
+<label>Wing</label>
+<select id="reqWing">
+  <option>Wing 1</option>
+  <option>Wing 2</option>
+  <option>Wing 3</option>
+  <option>Wing 4</option>
+  <option>Wing 5</option>
+  <option>Wing 6</option>
+  <option>Wing 7</option>
+</select>
+
+<label>Room Number</label>
+<input id="reqRoom" required>
+
+<label>Equipment</label>
+<select id="equipment">
+  <option>Printer</option>
+  <option>Desktop / CPU</option>
+  <option>Scanner</option>
+  <option>Internet</option>
+  <option>Other</option>
+</select>
+
+<label>Problem Description</label>
+<textarea id="problem" rows="4" required></textarea>
+
+<label>Priority</label>
+<select id="priority">
+  <option>Normal</option>
+  <option>High</option>
+  <option>Urgent</option>
+</select>
+
+<button type="submit">Submit Requisition</button>
+
+</form>
+
+</div>
+
+<!-- REQUEST TRACKING -->
+
+<div id="requests" class="section hidden">
+
+<h2>Service Request Tracking</h2>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Ticket ID</th>
+<th>Employee</th>
+<th>Equipment</th>
+<th>Problem</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody id="requestList"></tbody>
+</table>
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+// Load saved data
+let assets = JSON.parse(localStorage.getItem("assets") || "[]");
+let requests = JSON.parse(localStorage.getItem("requests") || "[]");
+
+// Save data
+function saveData() {
+  localStorage.setItem("assets", JSON.stringify(assets));
+  localStorage.setItem("requests", JSON.stringify(requests));
+}
+
+// Page navigation
+function showPage(page) {
+  document.querySelectorAll(".container > .section")
+  .forEach(section => section.classList.add("hidden"));
+
+  document.getElementById(page).classList.remove("hidden");
+}
+
+// Add new asset
+document.getElementById("assetForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  assets.push({
+    name: document.getElementById("assetName").value,
+    serial: document.getElementById("serial").value,
+    wing: document.getElementById("wing").value,
+    room: document.getElementById("room").value,
+    employee: document.getElementById("employee").value
+  });
+
+  saveData();
+  renderData();
+  this.reset();
+
+  alert("Asset added successfully!");
+});
+
+// Submit service request
+document.getElementById("requestForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  requests.push({
+    ticket: "ICT-" + Date.now(),
+    employee: document.getElementById("empName").value,
+    employeeId: document.getElementById("empId").value,
+    wing: document.getElementById("reqWing").value,
+    room: document.getElementById("reqRoom").value,
+    equipment: document.getElementById("equipment").value,
+    problem: document.getElementById("problem").value,
+    priority: document.getElementById("priority").value,
+    status: "Pending"
+  });
+
+  saveData();
+  renderData();
+  this.reset();
+
+  alert("Requisition submitted successfully!");
+});
+
+// Change request status
+function updateStatus(index, status) {
+  requests[index].status = status;
+  saveData();
+  renderData();
+}
+
+// Display data
+function renderData() {
+
+  document.getElementById("assetList").innerHTML =
+    assets.map(a => `
+      <tr>
+        <td>${a.name}</td>
+        <td>${a.serial}</td>
+        <td>${a.wing}</td>
+        <td>${a.room}</td>
+        <td>${a.employee}</td>
+      </tr>
+    `).join("");
+
+  document.getElementById("requestList").innerHTML =
+    requests.map((r, i) => `
+      <tr>
+        <td>${r.ticket}</td>
+        <td>${r.employee}</td>
+        <td>${r.equipment}</td>
+        <td>${r.problem}</td>
+        <td>
+          <select onchange="updateStatus(${i}, this.value)">
+            ${["Pending","In Progress","Resolved","Closed"].map(s =>
+              `<option ${r.status === s ? "selected" : ""}>${s}</option>`
+            ).join("")}
+          </select>
+        </td>
+      </tr>
+    `).join("");
+
+  document.getElementById("totalAssets").textContent = assets.length;
+
+  document.getElementById("totalRequests").textContent = requests.length;
+
+  document.getElementById("pendingRequests").textContent =
+    requests.filter(r => r.status === "Pending").length;
+
+  document.getElementById("resolvedRequests").textContent =
+    requests.filter(r => r.status === "Resolved").length;
+}
+
+// Initial display
+renderData();
+
+</script>
+
+</body>
+</html>

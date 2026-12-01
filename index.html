@@ -59,6 +59,7 @@ th{background:#edf2f8;color:#17385f}
 .page{display:none}
 .page.active{display:block}
 footer{text-align:center;padding:18px;background:#102b50;color:white;font-size:12px}
+.report-buttons{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}
 @media(max-width:700px){
  header{padding:15px;gap:12px}
  header h1{font-size:19px}
@@ -71,8 +72,9 @@ footer{text-align:center;padding:18px;background:#102b50;color:white;font-size:1
 }
 @media print{
  body{background:white!important;color:black!important}
- header,.sidebar,footer,.sidebar button,.page:not(.active),
- #reports .no-print{display:none!important}
+ header,.sidebar,footer,.no-print,.page:not(.active){
+  display:none!important
+ }
  .layout{display:block!important;min-height:0}
  main{padding:0!important}
  #reports{display:block!important}
@@ -239,7 +241,10 @@ footer{text-align:center;padding:18px;background:#102b50;color:white;font-size:1
   </div>
  </div>
 
- <button class="primary no-print" onclick="printReport()">🖨 Print Report</button>
+ <div class="report-buttons no-print">
+  <button class="primary" onclick="printReport()">🖨 Print Report</button>
+  <button class="primary" onclick="downloadReport()">⬇ Download Report</button>
+ </div>
 </section>
 
 </main>
@@ -352,12 +357,69 @@ function render(){
  `<tr><td>${escapeHTML(r.id)}</td><td>${escapeHTML(r.employee)} (${escapeHTML(r.employeeId)})</td><td>${escapeHTML(r.wing)} / ${escapeHTML(r.room)}</td><td>${escapeHTML(r.equipment)}</td><td>${escapeHTML(r.problem)}</td><td>${escapeHTML(r.priority)}</td><td>${escapeHTML(r.status)}</td></tr>`
  ).join("");
 
- document.getElementById("reportDate").textContent="Report Date: "+new Date().toLocaleDateString();
+ document.getElementById("reportDate").textContent=
+ "Report Date: "+new Date().toLocaleDateString();
 }
 
 function printReport(){
  render();
  window.print();
+}
+
+function downloadReport(){
+ render();
+
+ const rows=[];
+
+ function addRow(values){
+  rows.push(values.map(value=>
+   '"'+String(value??'').replace(/"/g,'""')+'"'
+  ).join(","));
+ }
+
+ addRow(["BANGLADESH UNIVERSITY"]);
+ addRow(["ICT ASSET INVENTORY & SERVICE REQUISITION REPORT"]);
+ addRow(["Report Date",new Date().toLocaleDateString()]);
+ addRow([]);
+
+ addRow(["ASSET INVENTORY"]);
+ addRow(["Equipment","Serial Number","Wing","Room","Employee","Status"]);
+
+ assets.forEach(a=>{
+  addRow([a.equipment,a.serial,a.wing,a.room,a.employee,a.status]);
+ });
+
+ addRow([]);
+ addRow(["SERVICE REQUEST REPORT"]);
+ addRow(["Request ID","Employee","Employee ID","Wing","Room","Equipment","Problem","Priority","Status"]);
+
+ requests.forEach(r=>{
+  addRow([
+   r.id,r.employee,r.employeeId,r.wing,r.room,
+   r.equipment,r.problem,r.priority,r.status
+  ]);
+ });
+
+ addRow([]);
+ addRow(["SUMMARY"]);
+ addRow(["Total Assets",assets.length]);
+ addRow(["Total Requests",requests.length]);
+ addRow(["Pending",requests.filter(r=>r.status==="Pending").length]);
+ addRow(["In Progress",requests.filter(r=>r.status==="In Progress").length]);
+ addRow(["Resolved",requests.filter(r=>r.status==="Resolved").length]);
+ addRow(["Closed",requests.filter(r=>r.status==="Closed").length]);
+
+ const csv="\uFEFF"+rows.join("\r\n");
+ const blob=new Blob([csv],{type:"text/csv;charset=utf-8;"});
+ const url=URL.createObjectURL(blob);
+ const link=document.createElement("a");
+
+ link.href=url;
+ link.download="Bangladesh_University_ICT_Report.csv";
+ document.body.appendChild(link);
+ link.click();
+ document.body.removeChild(link);
+ URL.revokeObjectURL(url);
 }
 
 render();

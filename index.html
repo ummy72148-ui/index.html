@@ -17,7 +17,7 @@ header{
 .logo{
  width:68px;height:68px;border:2px solid #d6ad45;
  border-radius:50%;display:flex;align-items:center;
- justify-content:center;font-size:36px;background:#fff;color:#102b50
+ justify-content:center;font-size:36px;background:white
 }
 header h1{margin:0;font-size:27px}
 header p{margin:7px 0 0;color:#dce6f3;font-size:13px}
@@ -68,6 +68,23 @@ footer{text-align:center;padding:18px;background:#102b50;color:white;font-size:1
  .sidebar h3{display:none}
  .sidebar button{min-width:max-content;width:auto}
  main{padding:15px}
+}
+@media print{
+ body{background:white!important;color:black!important}
+ header,.sidebar,footer,.sidebar button,.page:not(.active),
+ #reports .no-print{display:none!important}
+ .layout{display:block!important;min-height:0}
+ main{padding:0!important}
+ #reports{display:block!important}
+ .cards{grid-template-columns:repeat(4,1fr)}
+ .card,.panel{
+  box-shadow:none!important;border:1px solid #ccc!important;
+  break-inside:avoid
+ }
+ .table-wrap{overflow:visible!important}
+ table{width:100%;min-width:0}
+ th,td{font-size:9px;padding:6px}
+ .page-title{text-align:center}
 }
 </style>
 </head>
@@ -134,8 +151,10 @@ footer{text-align:center;padding:18px;background:#102b50;color:white;font-size:1
  <div class="panel">
   <h3>Asset List</h3>
   <div class="table-wrap">
-   <table><thead><tr><th>Equipment</th><th>Serial</th><th>Wing</th><th>Room</th><th>Employee</th><th>Status</th></tr></thead>
-   <tbody id="assetTable"></tbody></table>
+   <table>
+    <thead><tr><th>Equipment</th><th>Serial</th><th>Wing</th><th>Room</th><th>Employee</th><th>Status</th></tr></thead>
+    <tbody id="assetTable"></tbody>
+   </table>
   </div>
  </div>
 </section>
@@ -185,17 +204,42 @@ footer{text-align:center;padding:18px;background:#102b50;color:white;font-size:1
 </section>
 
 <section id="reports" class="page">
- <h2 class="page-title">ICT Reports</h2>
+ <h2 class="page-title">Bangladesh University - ICT Reports</h2>
+ <p id="reportDate"></p>
+
  <div class="cards">
   <div class="card"><h3>Total Assets</h3><div class="number" id="reportAssets">0</div></div>
   <div class="card"><h3>Total Requests</h3><div class="number" id="reportRequests">0</div></div>
   <div class="card"><h3>Pending</h3><div class="number" id="reportPending">0</div></div>
   <div class="card"><h3>Closed</h3><div class="number" id="reportClosed">0</div></div>
  </div>
+
  <div class="panel">
   <h3>Request Status Summary</h3>
   <p id="summaryText">No requests have been submitted yet.</p>
  </div>
+
+ <div class="panel">
+  <h3>Asset Inventory Report</h3>
+  <div class="table-wrap">
+   <table>
+    <thead><tr><th>Equipment</th><th>Serial</th><th>Wing</th><th>Room</th><th>Employee</th><th>Status</th></tr></thead>
+    <tbody id="printAssetTable"></tbody>
+   </table>
+  </div>
+ </div>
+
+ <div class="panel">
+  <h3>Service Request Report</h3>
+  <div class="table-wrap">
+   <table>
+    <thead><tr><th>Request ID</th><th>Employee</th><th>Wing / Room</th><th>Equipment</th><th>Problem</th><th>Priority</th><th>Status</th></tr></thead>
+    <tbody id="printRequestTable"></tbody>
+   </table>
+  </div>
+ </div>
+
+ <button class="primary no-print" onclick="printReport()">🖨 Print Report</button>
 </section>
 
 </main>
@@ -207,8 +251,14 @@ footer{text-align:center;padding:18px;background:#102b50;color:white;font-size:1
 </footer>
 
 <script>
-let assets = JSON.parse(localStorage.getItem("bu_assets") || "[]");
-let requests = JSON.parse(localStorage.getItem("bu_requests") || "[]");
+let assets=JSON.parse(localStorage.getItem("bu_assets")||"[]");
+let requests=JSON.parse(localStorage.getItem("bu_requests")||"[]");
+
+function escapeHTML(value){
+ return String(value).replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ })[c]);
+}
 
 function saveData(){
  localStorage.setItem("bu_assets",JSON.stringify(assets));
@@ -220,7 +270,8 @@ function showPage(id,button){
  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
  document.getElementById(id).classList.add("active");
  document.querySelectorAll(".sidebar button").forEach(b=>b.classList.remove("active"));
- if(button) button.classList.add("active");
+ if(button)button.classList.add("active");
+ if(id==="reports")render();
 }
 
 document.getElementById("assetForm").addEventListener("submit",function(e){
@@ -231,7 +282,8 @@ document.getElementById("assetForm").addEventListener("submit",function(e){
   wing:f.get("wing"),room:f.get("room"),
   employee:f.get("employee"),status:f.get("status")
  });
- this.reset();saveData();
+ this.reset();
+ saveData();
  alert("ICT Asset added successfully!");
 });
 
@@ -245,7 +297,8 @@ document.getElementById("requestForm").addEventListener("submit",function(e){
   equipment:f.get("equipment"),priority:f.get("priority"),
   problem:f.get("problem"),status:"Pending"
  });
- this.reset();saveData();
+ this.reset();
+ saveData();
  alert("Your service request has been submitted!");
  showPage("tracking",document.querySelectorAll(".sidebar button")[3]);
 });
@@ -267,10 +320,13 @@ function render(){
 
  document.getElementById("requestTable").innerHTML=requests.map((r,i)=>
  `<tr>
- <td>${escapeHTML(r.id)}</td><td>${escapeHTML(r.employee)} (${escapeHTML(r.employeeId)})</td>
+ <td>${escapeHTML(r.id)}</td>
+ <td>${escapeHTML(r.employee)} (${escapeHTML(r.employeeId)})</td>
  <td>${escapeHTML(r.wing)} / ${escapeHTML(r.room)}</td>
- <td>${escapeHTML(r.equipment)}</td><td>${escapeHTML(r.problem)}</td>
- <td>${escapeHTML(r.priority)}</td><td class="status">${escapeHTML(r.status)}</td>
+ <td>${escapeHTML(r.equipment)}</td>
+ <td>${escapeHTML(r.problem)}</td>
+ <td>${escapeHTML(r.priority)}</td>
+ <td class="status">${escapeHTML(r.status)}</td>
  <td><select onchange="updateStatus(${i},this.value)">
  ${["Pending","In Progress","Resolved","Closed"].map(s=>`<option ${r.status===s?"selected":""}>${s}</option>`).join("")}
  </select></td></tr>`
@@ -278,18 +334,30 @@ function render(){
 
  let pending=requests.filter(r=>r.status==="Pending").length;
  let closed=requests.filter(r=>r.status==="Closed").length;
+ let inProgress=requests.filter(r=>r.status==="In Progress").length;
+ let resolved=requests.filter(r=>r.status==="Resolved").length;
+
  document.getElementById("reportAssets").textContent=assets.length;
  document.getElementById("reportRequests").textContent=requests.length;
  document.getElementById("reportPending").textContent=pending;
  document.getElementById("reportClosed").textContent=closed;
  document.getElementById("summaryText").textContent=
- `Total ${requests.length} requests: ${pending} Pending, ${requests.filter(r=>r.status==="In Progress").length} In Progress, ${requests.filter(r=>r.status==="Resolved").length} Resolved and ${closed} Closed.`;
+ `Total ${requests.length} requests: ${pending} Pending, ${inProgress} In Progress, ${resolved} Resolved and ${closed} Closed.`;
+
+ document.getElementById("printAssetTable").innerHTML=assets.map(a=>
+ `<tr><td>${escapeHTML(a.equipment)}</td><td>${escapeHTML(a.serial)}</td><td>${escapeHTML(a.wing)}</td><td>${escapeHTML(a.room)}</td><td>${escapeHTML(a.employee)}</td><td>${escapeHTML(a.status)}</td></tr>`
+ ).join("");
+
+ document.getElementById("printRequestTable").innerHTML=requests.map(r=>
+ `<tr><td>${escapeHTML(r.id)}</td><td>${escapeHTML(r.employee)} (${escapeHTML(r.employeeId)})</td><td>${escapeHTML(r.wing)} / ${escapeHTML(r.room)}</td><td>${escapeHTML(r.equipment)}</td><td>${escapeHTML(r.problem)}</td><td>${escapeHTML(r.priority)}</td><td>${escapeHTML(r.status)}</td></tr>`
+ ).join("");
+
+ document.getElementById("reportDate").textContent="Report Date: "+new Date().toLocaleDateString();
 }
 
-function escapeHTML(value){
- return String(value).replace(/[&<>"']/g,c=>({
-  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
- })[c]);
+function printReport(){
+ render();
+ window.print();
 }
 
 render();

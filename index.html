@@ -9,65 +9,183 @@
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,sans-serif;background:#f2f5fa;color:#263449}
+
 header{
- display:flex;align-items:center;gap:18px;
- padding:20px 30px;background:#102b50;color:white;
- border-bottom:5px solid #d6ad45
+display:flex;
+align-items:center;
+gap:18px;
+padding:20px 30px;
+background:#102b50;
+color:white;
+border-bottom:5px solid #d6ad45
 }
+
 .logo{
- width:68px;height:68px;border:2px solid #d6ad45;
- border-radius:50%;display:flex;align-items:center;
- justify-content:center;font-size:36px;background:#fff;color:#102b50
+width:68px;
+height:68px;
+border:2px solid #d6ad45;
+border-radius:50%;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:36px;
+background:#fff;
+color:#102b50
 }
+
 header h1{margin:0;font-size:27px}
 header p{margin:7px 0 0;color:#dce6f3;font-size:13px}
+
 .layout{display:flex;min-height:calc(100vh - 113px)}
-.sidebar{width:235px;background:#17385f;padding:22px 12px;color:white}
-.sidebar h3{font-size:13px;color:#c5d2e2;padding:0 12px}
-.sidebar button{
- display:block;width:100%;text-align:left;padding:13px 14px;
- margin:5px 0;border:0;border-radius:7px;background:transparent;
- color:white;cursor:pointer;font-size:14px
+
+.sidebar{
+width:235px;
+background:#17385f;
+padding:22px 12px;
+color:white
 }
-.sidebar button:hover,.sidebar button.active{background:#d6ad45;color:#102b50}
+
+.sidebar h3{
+font-size:13px;
+color:#c5d2e2;
+padding:0 12px
+}
+
+.sidebar button{
+display:block;
+width:100%;
+text-align:left;
+padding:13px 14px;
+margin:5px 0;
+border:0;
+border-radius:7px;
+background:transparent;
+color:white;
+cursor:pointer;
+font-size:14px
+}
+
+.sidebar button:hover,
+.sidebar button.active{
+background:#d6ad45;
+color:#102b50
+}
+
 main{flex:1;padding:25px;min-width:0}
 .page-title{color:#102b50;margin:0 0 20px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px;margin-bottom:24px}
-.card{background:white;padding:20px;border-radius:10px;border-left:5px solid #d6ad45;box-shadow:0 2px 9px #0000000c}
-.card h3{font-size:14px;color:#64748b;margin:0 0 12px}
-.number{font-size:28px;font-weight:bold;color:#102b50}
-.panel{background:white;padding:22px;border-radius:10px;box-shadow:0 2px 9px #0000000c;margin-bottom:20px}
-.panel h3{margin-top:0;color:#17385f}
-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
-label{font-size:13px;font-weight:bold;color:#42536a}
-input,select,textarea{
- width:100%;padding:11px;border:1px solid #cbd5e1;
- border-radius:6px;margin-top:6px;font-size:14px
+
+.cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(170px,1fr));
+gap:16px;
+margin-bottom:24px
 }
+
+.card{
+background:white;
+padding:20px;
+border-radius:10px;
+border-left:5px solid #d6ad45;
+box-shadow:0 2px 9px #0000000c
+}
+
+.card h3{
+font-size:14px;
+color:#64748b;
+margin:0 0 12px
+}
+
+.number{
+font-size:28px;
+font-weight:bold;
+color:#102b50
+}
+
+.panel{
+background:white;
+padding:22px;
+border-radius:10px;
+box-shadow:0 2px 9px #0000000c;
+margin-bottom:20px
+}
+
+.panel h3{margin-top:0;color:#17385f}
+
+form{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+gap:14px
+}
+
+label{font-size:13px;font-weight:bold;color:#42536a}
+
+input,select,textarea{
+width:100%;
+padding:11px;
+border:1px solid #cbd5e1;
+border-radius:6px;
+margin-top:6px;
+font-size:14px
+}
+
 textarea{min-height:85px;resize:vertical}
 .full{grid-column:1/-1}
+
 .primary{
- background:#17385f;color:white;border:0;padding:12px 20px;
- border-radius:6px;cursor:pointer;font-weight:bold
+background:#17385f;
+color:white;
+border:0;
+padding:12px 20px;
+border-radius:6px;
+cursor:pointer;
+font-weight:bold
 }
+
 .primary:hover{background:#d6ad45;color:#102b50}
-table{width:100%;border-collapse:collapse;min-width:650px}
-th,td{padding:12px;text-align:left;border-bottom:1px solid #e2e8f0;font-size:13px}
+
+table{
+width:100%;
+border-collapse:collapse;
+min-width:650px
+}
+
+th,td{
+padding:12px;
+text-align:left;
+border-bottom:1px solid #e2e8f0;
+font-size:13px
+}
+
 th{background:#edf2f8;color:#17385f}
 .table-wrap{overflow-x:auto}
 .status{font-weight:bold;color:#17385f}
+
 .page{display:none}
 .page.active{display:block}
-footer{text-align:center;padding:18px;background:#102b50;color:white;font-size:12px}
+
+footer{
+text-align:center;
+padding:18px;
+background:#102b50;
+color:white;
+font-size:12px;
+line-height:1.8
+}
+
 @media(max-width:700px){
- header{padding:15px;gap:12px}
- header h1{font-size:19px}
- .logo{width:52px;height:52px;font-size:27px}
- .layout{display:block}
- .sidebar{width:100%;display:flex;overflow-x:auto;padding:8px}
- .sidebar h3{display:none}
- .sidebar button{min-width:max-content;width:auto}
- main{padding:15px}
+header{padding:15px;gap:12px}
+header h1{font-size:19px}
+.logo{width:52px;height:52px;font-size:27px}
+.layout{display:block}
+.sidebar{
+width:100%;
+display:flex;
+overflow-x:auto;
+padding:8px
+}
+.sidebar h3{display:none}
+.sidebar button{min-width:max-content;width:auto}
+main{padding:15px}
 }
 </style>
 </head>
@@ -75,135 +193,275 @@ footer{text-align:center;padding:18px;background:#102b50;color:white;font-size:1
 <body>
 
 <header>
- <div class="logo">🎓</div>
- <div>
-  <h1>Bangladesh University</h1>
-  <p>ICT Asset Inventory & Service Requisition Management System</p>
- </div>
+<div class="logo">🎓</div>
+<div>
+<h1>Bangladesh University</h1>
+<p>ICT Asset Inventory &amp; Service Requisition Management System</p>
+</div>
 </header>
 
 <div class="layout">
+
 <aside class="sidebar">
- <h3>UNIVERSITY ICT PORTAL</h3>
- <button class="active" onclick="showPage('dashboard',this)">▣ Dashboard</button>
- <button onclick="showPage('assets',this)">▤ Asset Inventory</button>
- <button onclick="showPage('requisition',this)">✉ Service Requisition</button>
- <button onclick="showPage('tracking',this)">◷ Request Tracking</button>
- <button onclick="showPage('reports',this)">▥ Reports</button>
+<h3>UNIVERSITY ICT PORTAL</h3>
+
+<button class="active" onclick="showPage('dashboard',this)">▣ Dashboard</button>
+<button onclick="showPage('assets',this)">▤ Asset Inventory</button>
+<button onclick="showPage('requisition',this)">✉ Service Requisition</button>
+<button onclick="showPage('tracking',this)">◷ Request Tracking</button>
+<button onclick="showPage('reports',this)">▥ Reports</button>
 </aside>
 
 <main>
 
 <section id="dashboard" class="page active">
- <h2 class="page-title">University ICT Dashboard</h2>
- <div class="cards">
-  <div class="card"><h3>Total ICT Assets</h3><div class="number" id="assetCount">0</div></div>
-  <div class="card"><h3>Total Requests</h3><div class="number" id="requestCount">0</div></div>
-  <div class="card"><h3>Pending Requests</h3><div class="number" id="pendingCount">0</div></div>
-  <div class="card"><h3>Resolved Requests</h3><div class="number" id="resolvedCount">0</div></div>
- </div>
- <div class="panel">
-  <h3>Welcome to Bangladesh University ICT Portal</h3>
-  <p>This system is designed to manage university ICT assets and service requisitions efficiently.</p>
-  <p>Employees can submit ICT service requests, and the ICT department can track and update request status.</p>
- </div>
+<h2 class="page-title">University ICT Dashboard</h2>
+
+<div class="cards">
+<div class="card">
+<h3>Total ICT Assets</h3>
+<div class="number" id="assetCount">0</div>
+</div>
+
+<div class="card">
+<h3>Total Requests</h3>
+<div class="number" id="requestCount">0</div>
+</div>
+
+<div class="card">
+<h3>Pending Requests</h3>
+<div class="number" id="pendingCount">0</div>
+</div>
+
+<div class="card">
+<h3>Resolved Requests</h3>
+<div class="number" id="resolvedCount">0</div>
+</div>
+</div>
+
+<div class="panel">
+<h3>Welcome to Bangladesh University ICT Portal</h3>
+<p>This system is designed to manage university ICT assets and service requisitions efficiently.</p>
+<p>Employees can submit ICT service requests, and the ICT department can track and update request status.</p>
+</div>
 </section>
 
 <section id="assets" class="page">
- <h2 class="page-title">ICT Asset Inventory</h2>
- <div class="panel">
-  <h3>Add New ICT Asset</h3>
-  <form id="assetForm">
-   <label>Equipment Name<input name="equipment" required placeholder="e.g. Desktop Computer"></label>
-   <label>Serial Number<input name="serial" required></label>
-   <label>Wing
-    <select name="wing" required>
-     <option value="">Select Wing</option>
-     <option>Wing 1</option><option>Wing 2</option><option>Wing 3</option>
-     <option>Wing 4</option><option>Wing 5</option><option>Wing 6</option><option>Wing 7</option>
-    </select>
-   </label>
-   <label>Room Number<input name="room" required></label>
-   <label>Employee Name<input name="employee" required></label>
-   <label>Asset Status
-    <select name="status"><option>Active</option><option>Repair</option><option>Damaged</option></select>
-   </label>
-   <div class="full"><button class="primary">Add Asset</button></div>
-  </form>
- </div>
- <div class="panel">
-  <h3>Asset List</h3>
-  <div class="table-wrap">
-   <table><thead><tr><th>Equipment</th><th>Serial</th><th>Wing</th><th>Room</th><th>Employee</th><th>Status</th></tr></thead>
-   <tbody id="assetTable"></tbody></table>
-  </div>
- </div>
+<h2 class="page-title">ICT Asset Inventory</h2>
+
+<div class="panel">
+<h3>Add New ICT Asset</h3>
+
+<form id="assetForm">
+
+<label>
+Equipment Name
+<input name="equipment" required placeholder="e.g. Desktop Computer">
+</label>
+
+<label>
+Serial Number
+<input name="serial" required>
+</label>
+
+<label>
+Wing
+<select name="wing" required>
+<option value="">Select Wing</option>
+<option>Wing 1</option>
+<option>Wing 2</option>
+<option>Wing 3</option>
+<option>Wing 4</option>
+<option>Wing 5</option>
+<option>Wing 6</option>
+<option>Wing 7</option>
+</select>
+</label>
+
+<label>
+Room Number
+<input name="room" required>
+</label>
+
+<label>
+Employee Name
+<input name="employee" required>
+</label>
+
+<label>
+Asset Status
+<select name="status">
+<option>Active</option>
+<option>Repair</option>
+<option>Damaged</option>
+</select>
+</label>
+
+<div class="full">
+<button class="primary">Add Asset</button>
+</div>
+
+</form>
+</div>
+
+<div class="panel">
+<h3>Asset List</h3>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Equipment</th>
+<th>Serial</th>
+<th>Wing</th>
+<th>Room</th>
+<th>Employee</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody id="assetTable"></tbody>
+</table>
+</div>
+</div>
 </section>
 
 <section id="requisition" class="page">
- <h2 class="page-title">Service Requisition</h2>
- <div class="panel">
-  <h3>Submit a New ICT Service Request</h3>
-  <form id="requestForm">
-   <label>Employee Name<input name="employee" required></label>
-   <label>Employee ID<input name="employeeId" required></label>
-   <label>Wing
-    <select name="wing" required>
-     <option value="">Select Wing</option>
-     <option>Wing 1</option><option>Wing 2</option><option>Wing 3</option>
-     <option>Wing 4</option><option>Wing 5</option><option>Wing 6</option><option>Wing 7</option>
-    </select>
-   </label>
-   <label>Room Number<input name="room" required></label>
-   <label>Equipment
-    <select name="equipment" required>
-     <option value="">Select Equipment</option>
-     <option>Computer / CPU</option><option>Printer</option>
-     <option>Scanner</option><option>Internet</option><option>Other</option>
-    </select>
-   </label>
-   <label>Priority
-    <select name="priority"><option>Normal</option><option>Urgent</option><option>Critical</option></select>
-   </label>
-   <label class="full">Problem Description<textarea name="problem" required placeholder="Describe your ICT problem..."></textarea></label>
-   <div class="full"><button class="primary">Submit Request</button></div>
-  </form>
- </div>
+<h2 class="page-title">Service Requisition</h2>
+
+<div class="panel">
+<h3>Submit a New ICT Service Request</h3>
+
+<form id="requestForm">
+
+<label>
+Employee Name
+<input name="employee" required>
+</label>
+
+<label>
+Employee ID
+<input name="employeeId" required>
+</label>
+
+<label>
+Wing
+<select name="wing" required>
+<option value="">Select Wing</option>
+<option>Wing 1</option>
+<option>Wing 2</option>
+<option>Wing 3</option>
+<option>Wing 4</option>
+<option>Wing 5</option>
+<option>Wing 6</option>
+<option>Wing 7</option>
+</select>
+</label>
+
+<label>
+Room Number
+<input name="room" required>
+</label>
+
+<label>
+Equipment
+<select name="equipment" required>
+<option value="">Select Equipment</option>
+<option>Computer / CPU</option>
+<option>Printer</option>
+<option>Scanner</option>
+<option>Internet</option>
+<option>Other</option>
+</select>
+</label>
+
+<label>
+Priority
+<select name="priority">
+<option>Normal</option>
+<option>Urgent</option>
+<option>Critical</option>
+</select>
+</label>
+
+<label class="full">
+Problem Description
+<textarea name="problem" required placeholder="Describe your ICT problem..."></textarea>
+</label>
+
+<div class="full">
+<button class="primary">Submit Request</button>
+</div>
+
+</form>
+</div>
 </section>
 
 <section id="tracking" class="page">
- <h2 class="page-title">Request Tracking</h2>
- <div class="panel">
-  <h3>All Service Requests</h3>
-  <div class="table-wrap">
-   <table>
-    <thead><tr><th>Request ID</th><th>Employee</th><th>Wing / Room</th><th>Equipment</th><th>Problem</th><th>Priority</th><th>Status</th><th>Update</th></tr></thead>
-    <tbody id="requestTable"></tbody>
-   </table>
-  </div>
- </div>
+<h2 class="page-title">Request Tracking</h2>
+
+<div class="panel">
+<h3>All Service Requests</h3>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Request ID</th>
+<th>Employee</th>
+<th>Wing / Room</th>
+<th>Equipment</th>
+<th>Problem</th>
+<th>Priority</th>
+<th>Status</th>
+<th>Update</th>
+</tr>
+</thead>
+<tbody id="requestTable"></tbody>
+</table>
+</div>
+</div>
 </section>
 
 <section id="reports" class="page">
- <h2 class="page-title">ICT Reports</h2>
- <div class="cards">
-  <div class="card"><h3>Total Assets</h3><div class="number" id="reportAssets">0</div></div>
-  <div class="card"><h3>Total Requests</h3><div class="number" id="reportRequests">0</div></div>
-  <div class="card"><h3>Pending</h3><div class="number" id="reportPending">0</div></div>
-  <div class="card"><h3>Closed</h3><div class="number" id="reportClosed">0</div></div>
- </div>
- <div class="panel">
-  <h3>Request Status Summary</h3>
-  <p id="summaryText">No requests have been submitted yet.</p>
- </div>
+<h2 class="page-title">ICT Reports</h2>
+
+<div class="cards">
+
+<div class="card">
+<h3>Total Assets</h3>
+<div class="number" id="reportAssets">0</div>
+</div>
+
+<div class="card">
+<h3>Total Requests</h3>
+<div class="number" id="reportRequests">0</div>
+</div>
+
+<div class="card">
+<h3>Pending</h3>
+<div class="number" id="reportPending">0</div>
+</div>
+
+<div class="card">
+<h3>Closed</h3>
+<div class="number" id="reportClosed">0</div>
+</div>
+
+</div>
+
+<div class="panel">
+<h3>Request Status Summary</h3>
+<p id="summaryText">No requests have been submitted yet.</p>
+</div>
 </section>
 
 </main>
 </div>
 
 <footer>
- © 2026 Bangladesh University | ICT Department
- <br><br>Designed & Developed by Ummay Habiba
+© 2026 Bangladesh University | ICT Department
+<br>
+Designed &amp; Developed by AssetTrack 360
 </footer>
 
 <script>
@@ -211,88 +469,139 @@ let assets = JSON.parse(localStorage.getItem("bu_assets") || "[]");
 let requests = JSON.parse(localStorage.getItem("bu_requests") || "[]");
 
 function saveData(){
- localStorage.setItem("bu_assets",JSON.stringify(assets));
- localStorage.setItem("bu_requests",JSON.stringify(requests));
- render();
+localStorage.setItem("bu_assets",JSON.stringify(assets));
+localStorage.setItem("bu_requests",JSON.stringify(requests));
+render();
 }
 
 function showPage(id,button){
- document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
- document.getElementById(id).classList.add("active");
- document.querySelectorAll(".sidebar button").forEach(b=>b.classList.remove("active"));
- if(button) button.classList.add("active");
+document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+document.getElementById(id).classList.add("active");
+
+document.querySelectorAll(".sidebar button").forEach(b=>b.classList.remove("active"));
+
+if(button) button.classList.add("active");
 }
 
 document.getElementById("assetForm").addEventListener("submit",function(e){
- e.preventDefault();
- let f=new FormData(this);
- assets.push({
-  equipment:f.get("equipment"),serial:f.get("serial"),
-  wing:f.get("wing"),room:f.get("room"),
-  employee:f.get("employee"),status:f.get("status")
- });
- this.reset();saveData();
- alert("ICT Asset added successfully!");
+e.preventDefault();
+
+let f=new FormData(this);
+
+assets.push({
+equipment:f.get("equipment"),
+serial:f.get("serial"),
+wing:f.get("wing"),
+room:f.get("room"),
+employee:f.get("employee"),
+status:f.get("status")
+});
+
+this.reset();
+saveData();
+
+alert("ICT Asset added successfully!");
 });
 
 document.getElementById("requestForm").addEventListener("submit",function(e){
- e.preventDefault();
- let f=new FormData(this);
- requests.push({
-  id:"BU-ICT-"+String(Date.now()).slice(-7),
-  employee:f.get("employee"),employeeId:f.get("employeeId"),
-  wing:f.get("wing"),room:f.get("room"),
-  equipment:f.get("equipment"),priority:f.get("priority"),
-  problem:f.get("problem"),status:"Pending"
- });
- this.reset();saveData();
- alert("Your service request has been submitted!");
- showPage("tracking",document.querySelectorAll(".sidebar button")[3]);
+e.preventDefault();
+
+let f=new FormData(this);
+
+requests.push({
+id:"BU-ICT-"+String(Date.now()).slice(-7),
+employee:f.get("employee"),
+employeeId:f.get("employeeId"),
+wing:f.get("wing"),
+room:f.get("room"),
+equipment:f.get("equipment"),
+priority:f.get("priority"),
+problem:f.get("problem"),
+status:"Pending"
+});
+
+this.reset();
+saveData();
+
+alert("Your service request has been submitted!");
+
+showPage("tracking",document.querySelectorAll(".sidebar button")[3]);
 });
 
 function updateStatus(index,value){
- requests[index].status=value;
- saveData();
+requests[index].status=value;
+saveData();
 }
 
 function render(){
- document.getElementById("assetCount").textContent=assets.length;
- document.getElementById("requestCount").textContent=requests.length;
- document.getElementById("pendingCount").textContent=requests.filter(r=>r.status==="Pending").length;
- document.getElementById("resolvedCount").textContent=requests.filter(r=>r.status==="Resolved").length;
 
- document.getElementById("assetTable").innerHTML=assets.map(a=>
- <tr><td>${escapeHTML(a.equipment)}</td><td>${escapeHTML(a.serial)}</td><td>${escapeHTML(a.wing)}</td><td>${escapeHTML(a.room)}</td><td>${escapeHTML(a.employee)}</td><td>${escapeHTML(a.status)}</td></tr>
- ).join("");
+document.getElementById("assetCount").textContent=assets.length;
+document.getElementById("requestCount").textContent=requests.length;
 
- document.getElementById("requestTable").innerHTML=requests.map((r,i)=>
- `<tr>
- <td>${escapeHTML(r.id)}</td><td>${escapeHTML(r.employee)} (${escapeHTML(r.employeeId)})</td>
- <td>${escapeHTML(r.wing)} / ${escapeHTML(r.room)}</td>
- <td>${escapeHTML(r.equipment)}</td><td>${escapeHTML(r.problem)}</td>
- <td>${escapeHTML(r.priority)}</td><td class="status">${escapeHTML(r.status)}</td>
- <td><select onchange="updateStatus(${i},this.value)">
- ${["Pending","In Progress","Resolved","Closed"].map(s=>`<option ${r.status===s?"selected":""}>${s}</option>`).join("")}
- </select></td></tr>`
- ).join("");
+document.getElementById("pendingCount").textContent=
+requests.filter(r=>r.status==="Pending").length;
 
- let pending=requests.filter(r=>r.status==="Pending").length;
- let closed=requests.filter(r=>r.status==="Closed").length;
- document.getElementById("reportAssets").textContent=assets.length;
- document.getElementById("reportRequests").textContent=requests.length;
- document.getElementById("reportPending").textContent=pending;
- document.getElementById("reportClosed").textContent=closed;
- document.getElementById("summaryText").textContent=
- Total ${requests.length} requests: ${pending} Pending, ${requests.filter(r=>r.status==="In Progress").length} In Progress, ${requests.filter(r=>r.status==="Resolved").length} Resolved and ${closed} Closed.;
+document.getElementById("resolvedCount").textContent=
+requests.filter(r=>r.status==="Resolved").length;
+
+document.getElementById("assetTable").innerHTML=assets.map(a=>
+`<tr>
+<td>${escapeHTML(a.equipment)}</td>
+<td>${escapeHTML(a.serial)}</td>
+<td>${escapeHTML(a.wing)}</td>
+<td>${escapeHTML(a.room)}</td>
+<td>${escapeHTML(a.employee)}</td>
+<td>${escapeHTML(a.status)}</td>
+</tr>`
+).join("");
+
+document.getElementById("requestTable").innerHTML=requests.map((r,i)=>
+`<tr>
+<td>${escapeHTML(r.id)}</td>
+<td>${escapeHTML(r.employee)} (${escapeHTML(r.employeeId)})</td>
+<td>${escapeHTML(r.wing)} / ${escapeHTML(r.room)}</td>
+<td>${escapeHTML(r.equipment)}</td>
+<td>${escapeHTML(r.problem)}</td>
+<td>${escapeHTML(r.priority)}</td>
+<td class="status">${escapeHTML(r.status)}</td>
+<td>
+<select onchange="updateStatus(${i},this.value)">
+${["Pending","In Progress","Resolved","Closed"].map(s=>
+`<option ${r.status===s?"selected":""}>${s}</option>`
+).join("")}
+</select>
+</td>
+</tr>`
+).join("");
+
+let pending=requests.filter(r=>r.status==="Pending").length;
+let closed=requests.filter(r=>r.status==="Closed").length;
+
+document.getElementById("reportAssets").textContent=assets.length;
+document.getElementById("reportRequests").textContent=requests.length;
+document.getElementById("reportPending").textContent=pending;
+document.getElementById("reportClosed").textContent=closed;
+
+document.getElementById("summaryText").textContent=
+`Total ${requests.length} requests: ${pending} Pending, ${
+requests.filter(r=>r.status==="In Progress").length
+} In Progress, ${
+requests.filter(r=>r.status==="Resolved").length
+} Resolved and ${closed} Closed.`;
 }
 
 function escapeHTML(value){
- return String(value).replace(/[&<>"']/g,c=>({
-  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
- })[c]);
+return String(value).replace(/[&<>"']/g,c=>({
+"&":"&amp;",
+"<":"&lt;",
+">":"&gt;",
+'"':"&quot;",
+"'":"&#39;"
+})[c]);
 }
 
 render();
 </script>
+
 </body>
 </html>

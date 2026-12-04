@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,264 +5,124 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AssetTrack 360 | Bangladesh University</title>
 <style>
-:root{
---navy:#102b50;
---blue:#174b7a;
---gold:#d7aa45;
---bg:#eef4fb;
---ink:#1e293b;
---muted:#64748b;
---white:#fff;
---line:#dce6f1;
---red:#b42318;
---green:#16804a
-}
+:root{--navy:#102b50;--blue:#174b7a;--gold:#d7aa45;--bg:#eef4fb;--ink:#1e293b;--muted:#64748b;--white:#fff;--line:#dce6f1;--red:#b42318;--green:#16804a}
 *{box-sizing:border-box}
-body{
-margin:0;
-background:
-radial-gradient(ellipse at 12% 8%,rgba(91,157,220,.18),transparent 34%),
-radial-gradient(ellipse at 88% 88%,rgba(215,170,69,.12),transparent 30%),
-linear-gradient(135deg,#f7faff 0%,#edf4fc 48%,#f8fbff 100%);
-background-attachment:fixed;
-font-family:Arial,Helvetica,sans-serif;
-color:var(--ink);
-min-height:100vh
-}
-header{
-background:linear-gradient(115deg,var(--navy),var(--blue));
-color:white;
-padding:16px 24px;
-display:flex;
-align-items:center;
-gap:18px;
-box-shadow:0 3px 14px #0b254022
-}
-.logo{
-width:76px;
-height:76px;
-object-fit:contain;
-background:#fff;
-border-radius:10px;
-padding:4px;
-flex-shrink:0
-}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 12% 8%,rgba(91,157,220,.18),transparent 34%),radial-gradient(ellipse at 88% 88%,rgba(215,170,69,.12),transparent 30%),linear-gradient(135deg,#f7faff 0%,#edf4fc 48%,#f8fbff 100%);background-attachment:fixed;font-family:Arial,Helvetica,sans-serif;color:var(--ink);min-height:100vh}
+header{background:linear-gradient(115deg,var(--navy),var(--blue));color:white;padding:16px 24px;display:flex;align-items:center;gap:18px;box-shadow:0 3px 14px #0b254022;animation:headerSlide .8s ease-out both}
+.logo{width:76px;height:76px;object-fit:contain;background:#fff;border-radius:10px;padding:4px;flex-shrink:0;animation:logoFloat 3.5s ease-in-out infinite}
 .brand h1{margin:0;font-size:26px;letter-spacing:.3px}
 .brand p{margin:5px 0 0;color:#e5edf7;font-size:13px}
-.university{
-margin-left:auto;
-text-align:right;
-font-weight:700;
-line-height:1.35
-}
-.university small{
-display:block;
-font-weight:400;
-color:#dbe7f5
-}
+.university{margin-left:auto;text-align:right;font-weight:700;line-height:1.35}
+.university small{display:block;font-weight:400;color:#dbe7f5}
 .layout{display:flex;min-height:calc(100vh - 126px)}
-aside{
-width:230px;
-background:rgba(255,255,255,.88);
-backdrop-filter:blur(12px);
-border-right:1px solid rgba(210,224,240,.9);
-padding:20px 12px;
-box-shadow:4px 0 22px rgba(23,75,122,.035)
-}
-.navbtn{
-width:100%;
-text-align:left;
-border:0;
-background:transparent;
-padding:13px 14px;
-border-radius:8px;
-color:#334155;
-font-weight:600;
-cursor:pointer;
-margin:3px 0;
-font-size:14px
-}
-.navbtn:hover,.navbtn.active{
-background:linear-gradient(100deg,#e6f0fb,#f1f6fc);
-color:var(--navy);
-box-shadow:inset 3px 0 0 var(--gold)
-}
-main{
-flex:1;
-padding:26px;
-min-width:0;
-background:linear-gradient(145deg,rgba(255,255,255,.20),rgba(235,244,253,.28))
-}
+aside{width:230px;background:rgba(255,255,255,.88);backdrop-filter:blur(12px);border-right:1px solid rgba(210,224,240,.9);padding:20px 12px;box-shadow:4px 0 22px rgba(23,75,122,.035)}
+.navbtn{width:100%;text-align:left;border:0;background:transparent;padding:13px 14px;border-radius:8px;color:#334155;font-weight:600;cursor:pointer;margin:3px 0;font-size:14px;transition:all .25s ease}
+.navbtn:hover,.navbtn.active{background:linear-gradient(100deg,#e6f0fb,#f1f6fc);color:var(--navy);box-shadow:inset 3px 0 0 var(--gold)}
+.navbtn:hover{transform:translateX(4px)}
+main{flex:1;padding:26px;min-width:0;background:linear-gradient(145deg,rgba(255,255,255,.20),rgba(235,244,253,.28))}
 .page{display:none}
-.page.active{display:block}
+.page.active{display:block;animation:pageFade .45s ease both}
 h2{margin:0 0 7px;color:var(--navy)}
 .sub{color:var(--muted);margin:0 0 22px;font-size:14px}
-.cards{
-display:grid;
-grid-template-columns:repeat(4,minmax(130px,1fr));
-gap:15px;
-margin:18px 0 24px
-}
-.card{
-background:rgba(255,255,255,.92);
-padding:19px;
-border:1px solid rgba(214,226,240,.95);
-border-radius:15px;
-box-shadow:0 8px 24px rgba(16,43,80,.055);
-transition:transform .2s ease,box-shadow .2s ease
-}
-.card:hover{
-transform:translateY(-3px);
-box-shadow:0 13px 28px rgba(16,43,80,.10)
-}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(130px,1fr));gap:15px;margin:18px 0 24px}
+.card{background:rgba(255,255,255,.92);padding:19px;border:1px solid rgba(214,226,240,.95);border-radius:15px;box-shadow:0 8px 24px rgba(16,43,80,.055);transition:transform .2s ease,box-shadow .2s ease;animation:cardAppear .6s ease both}
+.card:nth-child(1){animation-delay:.08s}
+.card:nth-child(2){animation-delay:.16s}
+.card:nth-child(3){animation-delay:.24s}
+.card:nth-child(4){animation-delay:.32s}
+.card:hover{transform:translateY(-3px);box-shadow:0 13px 28px rgba(16,43,80,.10)}
 .card .label{font-size:13px;color:var(--muted)}
-.card .number{
-font-size:29px;
-font-weight:700;
-color:var(--navy);
-margin-top:8px
-}
-.panel{
-background:rgba(255,255,255,.94);
-border:1px solid rgba(214,226,240,.95);
-border-radius:15px;
-padding:20px;
-margin:18px 0;
-box-shadow:0 8px 24px rgba(16,43,80,.045)
-}
+.card .number{font-size:29px;font-weight:700;color:var(--navy);margin-top:8px}
+.panel{background:rgba(255,255,255,.94);border:1px solid rgba(214,226,240,.95);border-radius:15px;padding:20px;margin:18px 0;box-shadow:0 8px 24px rgba(16,43,80,.045);animation:panelAppear .6s ease both}
 .panel h3{margin:0 0 16px;color:var(--navy)}
-.formgrid{
-display:grid;
-grid-template-columns:repeat(2,minmax(0,1fr));
-gap:14px
-}
-.field label{
-display:block;
-font-size:13px;
-font-weight:700;
-margin-bottom:6px;
-color:#334155
-}
-input,select,textarea{
-width:100%;
-border:1px solid #cbd5e1;
-border-radius:7px;
-padding:11px 12px;
-font:inherit;
-background:#fff;
-color:var(--ink)
-}
+.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.field label{display:block;font-size:13px;font-weight:700;margin-bottom:6px;color:#334155}
+input,select,textarea{width:100%;border:1px solid #cbd5e1;border-radius:7px;padding:11px 12px;font:inherit;background:#fff;color:var(--ink);transition:border-color .2s ease,box-shadow .2s ease}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(23,75,122,.12)}
 textarea{min-height:95px;resize:vertical}
 .full{grid-column:1/-1}
-.btn{
-border:0;
-border-radius:7px;
-background:var(--navy);
-color:#fff;
-padding:11px 17px;
-font-weight:700;
-cursor:pointer
-}
-.btn:hover{background:#1e4978}
+.btn{border:0;border-radius:7px;background:var(--navy);color:#fff;padding:11px 17px;font-weight:700;cursor:pointer;transition:all .25s ease}
+.btn:hover{background:#1e4978;transform:translateY(-2px);box-shadow:0 6px 15px rgba(16,43,80,.18)}
+.btn:active{transform:scale(.97)}
 .btn.secondary{background:#e8eef5;color:var(--navy)}
 .btn.gold{background:var(--gold);color:#1f2937}
 .actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}
 .tablewrap{overflow:auto}
-table{
-width:100%;
-border-collapse:collapse;
-min-width:680px;
-font-size:13px
-}
-th,td{
-padding:11px 10px;
-text-align:left;
-border-bottom:1px solid var(--line);
-vertical-align:top
-}
-th{
-background:#f1f5f9;
-color:#334155;
-white-space:nowrap
-}
-.status{
-display:inline-block;
-padding:4px 8px;
-border-radius:20px;
-background:#eef2ff;
-color:#3730a3;
-font-size:11px;
-font-weight:700
-}
-.status.Resolved,.status.Closed{
-background:#e8f7ee;
-color:#17663a
-}
-.status.In-Progress{
-background:#fff4dc;
-color:#8a5700
-}
-.status.Pending{
-background:#fff0ed;
-color:#a12a1f
-}
+table{width:100%;border-collapse:collapse;min-width:680px;font-size:13px}
+th,td{padding:11px 10px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#f1f5f9;color:#334155;white-space:nowrap}
+tbody tr{transition:background .2s ease}
+tbody tr:hover{background:#edf5ff}
+.status{display:inline-block;padding:4px 8px;border-radius:20px;background:#eef2ff;color:#3730a3;font-size:11px;font-weight:700}
+.status.Resolved,.status.Closed{background:#e8f7ee;color:#17663a}
+.status.In-Progress{background:#fff4dc;color:#8a5700}
+.status.Pending{background:#fff0ed;color:#a12a1f}
 .note{font-size:13px;color:var(--muted);line-height:1.5}
-footer{
-background:linear-gradient(110deg,#0d2442,#174b7a);
-color:#e5edf7;
-text-align:center;
-padding:17px;
-font-size:12px;
-line-height:1.8;
-box-shadow:0 -5px 20px rgba(16,43,80,.08)
-}
+footer{background:linear-gradient(110deg,#0d2442,#174b7a);color:#e5edf7;text-align:center;padding:17px;font-size:12px;line-height:1.8;box-shadow:0 -5px 20px rgba(16,43,80,.08)}
 .empty{text-align:center;color:var(--muted);padding:20px}
+
+/* Animation effects */
+@keyframes headerSlide{
+ from{opacity:0;transform:translateY(-22px)}
+ to{opacity:1;transform:translateY(0)}
+}
+@keyframes logoFloat{
+ 0%,100%{transform:translateY(0)}
+ 50%{transform:translateY(-5px)}
+}
+@keyframes pageFade{
+ from{opacity:0;transform:translateY(12px)}
+ to{opacity:1;transform:translateY(0)}
+}
+@keyframes cardAppear{
+ from{opacity:0;transform:translateY(18px) scale(.98)}
+ to{opacity:1;transform:translateY(0) scale(1)}
+}
+@keyframes panelAppear{
+ from{opacity:0;transform:translateY(14px)}
+ to{opacity:1;transform:translateY(0)}
+}
+
 @media(max-width:850px){
-.layout{display:block}
-aside{
-width:100%;
-display:flex;
-overflow:auto;
-padding:8px;
-border-right:0;
-border-bottom:1px solid var(--line)
-}
-.navbtn{white-space:nowrap;width:auto}
-.cards{grid-template-columns:repeat(2,1fr)}
-header{flex-wrap:wrap}
-.university{
-width:100%;
-text-align:left;
-margin-left:94px
-}
+ .layout{display:block}
+ aside{width:100%;display:flex;overflow:auto;padding:8px;border-right:0;border-bottom:1px solid var(--line)}
+ .navbtn{white-space:nowrap;width:auto}
+ .cards{grid-template-columns:repeat(2,1fr)}
+ header{flex-wrap:wrap}
+ .university{width:100%;text-align:left;margin-left:94px}
 }
 @media(max-width:560px){
-main{padding:15px}
-.formgrid{grid-template-columns:1fr}
-.full{grid-column:auto}
-.brand h1{font-size:21px}
-.logo{width:64px;height:64px}
-.cards{gap:9px}
-.card{padding:14px}
-.card .number{font-size:24px}
+ main{padding:15px}
+ .formgrid{grid-template-columns:1fr}
+ .full{grid-column:auto}
+ .brand h1{font-size:21px}
+ .logo{width:64px;height:64px}
+ .cards{gap:9px}
+ .card{padding:14px}
+ .card .number{font-size:24px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
 }
 @media print{
-body{background:#fff}
-header,aside,footer,.no-print,.actions{display:none!important}
-.layout{display:block;min-height:0}
-main{padding:0}
-.page{display:none!important}
-#reports{display:block!important}
-.panel,.card{box-shadow:none;break-inside:avoid}
-.tablewrap{overflow:visible}
-table{min-width:0;font-size:10px}
-th,td{padding:6px}
+ body{background:#fff}
+ header,aside,footer,.no-print,.actions{display:none!important}
+ .layout{display:block;min-height:0}
+ main{padding:0}
+ .page{display:none!important}
+ #reports{display:block!important}
+ .panel,.card{box-shadow:none;break-inside:avoid;animation:none!important;transform:none!important}
+ .tablewrap{overflow:visible}
+ table{min-width:0;font-size:10px}
+ th,td{padding:6px}
 }
 </style>
 </head>
 <body>
 
 <header>
+<!-- এখানে আপনার University logo-এর Base64 image source বসাতে হবে -->
 <img class="logo" alt="Bangladesh University logo" src="PASTE_YOUR_LOGO_IMAGE_HERE">
 <div class="brand">
 <h1>AssetTrack 360</h1>
@@ -288,14 +147,12 @@ Bangladesh University
 <section id="dashboard" class="page active">
 <h2>Dashboard</h2>
 <p class="sub">Welcome to AssetTrack 360 - Bangladesh University ICT Department.</p>
-
 <div class="cards">
 <div class="card"><div class="label">Total ICT Assets</div><div class="number" id="dashAssets">0</div></div>
 <div class="card"><div class="label">Total Requests</div><div class="number" id="dashRequests">0</div></div>
 <div class="card"><div class="label">Pending Requests</div><div class="number" id="dashPending">0</div></div>
 <div class="card"><div class="label">Closed Requests</div><div class="number" id="dashClosed">0</div></div>
 </div>
-
 <div class="panel">
 <h3>Recent Service Requests</h3>
 <div class="tablewrap">
@@ -310,7 +167,6 @@ Bangladesh University
 <section id="assets" class="page">
 <h2>Asset Inventory</h2>
 <p class="sub">Manage ICT assets wing-wise, room-wise and employee-wise.</p>
-
 <div class="panel">
 <h3>Add New ICT Asset</h3>
 <form id="assetForm">
@@ -335,7 +191,6 @@ Bangladesh University
 <div class="actions"><button class="btn" type="submit">Save Asset</button></div>
 </form>
 </div>
-
 <div class="panel">
 <h3>Asset Records</h3>
 <div class="tablewrap">
@@ -350,7 +205,6 @@ Bangladesh University
 <section id="requisition" class="page">
 <h2>Service Requisition</h2>
 <p class="sub">Submit an ICT support request for equipment or connectivity problems.</p>
-
 <div class="panel">
 <h3>New Service Request</h3>
 <form id="requestForm">
@@ -403,19 +257,16 @@ Bangladesh University
 <section id="reports" class="page">
 <h2>Reports</h2>
 <p class="sub">Summary of ICT assets and service requisitions.</p>
-
 <div class="cards">
 <div class="card"><div class="label">Total Assets</div><div class="number" id="reportAssets">0</div></div>
 <div class="card"><div class="label">Total Requests</div><div class="number" id="reportRequests">0</div></div>
 <div class="card"><div class="label">Pending</div><div class="number" id="reportPending">0</div></div>
 <div class="card"><div class="label">Closed</div><div class="number" id="reportClosed">0</div></div>
 </div>
-
 <div class="panel">
 <h3>Request Status Summary</h3>
 <div id="statusSummary" class="note"></div>
 </div>
-
 <div class="panel">
 <h3>Asset Inventory Report</h3>
 <div class="tablewrap">
@@ -425,7 +276,6 @@ Bangladesh University
 </table>
 </div>
 </div>
-
 <div class="panel">
 <h3>Service Request Report</h3>
 <div class="tablewrap">
@@ -435,7 +285,6 @@ Bangladesh University
 </table>
 </div>
 </div>
-
 <div class="actions no-print">
 <button class="btn" onclick="printReport()">Print Report</button>
 <button class="btn gold" onclick="downloadReport()">Download Report (CSV)</button>

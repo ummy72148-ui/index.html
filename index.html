@@ -37,9 +37,7 @@ header {
   border-bottom: 4px solid var(--gold);
 }
 
-.logo {
-  font-size: 35px;
-}
+.logo { font-size: 35px; }
 
 header h1 {
   margin: 0;
@@ -151,9 +149,7 @@ main {
   gap: 7px;
 }
 
-.field.full {
-  grid-column: 1 / -1;
-}
+.field.full { grid-column: 1 / -1; }
 
 label {
   font-size: 13px;
@@ -197,14 +193,7 @@ textarea {
   color: #17283d;
 }
 
-.btn-light {
-  background: #e9eef5;
-  color: var(--navy);
-}
-
-.table-wrap {
-  overflow-x: auto;
-}
+.table-wrap { overflow-x: auto; }
 
 table {
   border-collapse: collapse;
@@ -263,18 +252,21 @@ footer strong { color: var(--gold); }
 
 @media(max-width: 700px) {
   .layout { display: block; }
+
   .sidebar {
     width: 100%;
     display: flex;
     overflow-x: auto;
     padding: 8px;
   }
+
   .sidebar button {
     width: auto;
     min-width: max-content;
     margin: 0 4px;
     padding: 11px;
   }
+
   main { padding: 15px; }
   header { padding: 15px; }
   header h1 { font-size: 21px; }
@@ -284,16 +276,23 @@ footer strong { color: var(--gold); }
 
 @media print {
   body { background: white; }
-  header, .sidebar, footer, .no-print { display: none !important; }
+
+  header, .sidebar, footer, .no-print {
+    display: none !important;
+  }
+
   .layout { display: block; }
   main { padding: 0; }
+
   .page { display: none !important; }
   .page.active { display: block !important; }
+
   .panel, .card {
     box-shadow: none;
     border: 1px solid #ccc;
     break-inside: avoid;
   }
+
   table { min-width: 0; font-size: 10px; }
   th, td { padding: 7px 5px; }
 }
@@ -379,6 +378,7 @@ footer strong { color: var(--gold); }
 
   <div class="panel">
     <h3>Add New Asset</h3>
+
     <form id="assetForm">
       <div class="form-grid">
 
@@ -396,9 +396,12 @@ footer strong { color: var(--gold); }
           <label>Wing</label>
           <select id="assetWing" required>
             <option value="">Select Wing</option>
-            <option>Wing 1</option><option>Wing 2</option>
-            <option>Wing 3</option><option>Wing 4</option>
-            <option>Wing 5</option><option>Wing 6</option>
+            <option>Wing 1</option>
+            <option>Wing 2</option>
+            <option>Wing 3</option>
+            <option>Wing 4</option>
+            <option>Wing 5</option>
+            <option>Wing 6</option>
             <option>Wing 7</option>
           </select>
         </div>
@@ -423,6 +426,7 @@ footer strong { color: var(--gold); }
         </div>
 
       </div>
+
       <button class="btn btn-primary" type="submit">Add Asset</button>
     </form>
   </div>
@@ -472,9 +476,12 @@ footer strong { color: var(--gold); }
           <label>Wing</label>
           <select id="requestWing" required>
             <option value="">Select Wing</option>
-            <option>Wing 1</option><option>Wing 2</option>
-            <option>Wing 3</option><option>Wing 4</option>
-            <option>Wing 5</option><option>Wing 6</option>
+            <option>Wing 1</option>
+            <option>Wing 2</option>
+            <option>Wing 3</option>
+            <option>Wing 4</option>
+            <option>Wing 5</option>
+            <option>Wing 6</option>
             <option>Wing 7</option>
           </select>
         </div>
@@ -573,7 +580,10 @@ footer strong { color: var(--gold); }
     <div class="table-wrap">
       <table>
         <thead>
-          <tr><th>Status</th><th>Total Requests</th></tr>
+          <tr>
+            <th>Status</th>
+            <th>Total Requests</th>
+          </tr>
         </thead>
         <tbody id="statusSummary"></tbody>
       </table>
@@ -586,8 +596,13 @@ footer strong { color: var(--gold); }
       <table>
         <thead>
           <tr>
-            <th>Asset ID</th><th>Equipment</th><th>Serial</th>
-            <th>Wing</th><th>Room</th><th>Employee</th><th>Status</th>
+            <th>Asset ID</th>
+            <th>Equipment</th>
+            <th>Serial</th>
+            <th>Wing</th>
+            <th>Room</th>
+            <th>Employee</th>
+            <th>Status</th>
           </tr>
         </thead>
         <tbody id="reportAssetTable"></tbody>
@@ -601,9 +616,14 @@ footer strong { color: var(--gold); }
       <table>
         <thead>
           <tr>
-            <th>Request ID</th><th>Employee</th><th>Employee ID</th>
-            <th>Wing</th><th>Room</th><th>Equipment</th>
-            <th>Priority</th><th>Status</th>
+            <th>Request ID</th>
+            <th>Employee</th>
+            <th>Employee ID</th>
+            <th>Wing</th>
+            <th>Room</th>
+            <th>Equipment</th>
+            <th>Priority</th>
+            <th>Status</th>
           </tr>
         </thead>
         <tbody id="reportRequestTable"></tbody>
@@ -622,11 +642,10 @@ footer strong { color: var(--gold); }
 
 <footer>
   © 2026 Bangladesh University | ICT Department<br>
-  Designed &amp; Developed by <strong>Ummay Habiba</strong>
+  Designed &amp; Developed by <strong>AssetTrack 360</strong>
 </footer>
 
 <script>
-// Load saved data from this browser
 let assets = JSON.parse(localStorage.getItem("at360_assets") || "[]");
 let requests = JSON.parse(localStorage.getItem("at360_requests") || "[]");
 
@@ -666,7 +685,7 @@ document.getElementById("assetForm").addEventListener("submit", function(e) {
   e.preventDefault();
 
   const asset = {
-    id: "AST-" + (Date.now().toString().slice(-7)),
+    id: "AST-" + Date.now().toString().slice(-7),
     name: document.getElementById("assetName").value.trim(),
     serial: document.getElementById("serialNumber").value.trim(),
     wing: document.getElementById("assetWing").value,
@@ -679,6 +698,7 @@ document.getElementById("assetForm").addEventListener("submit", function(e) {
   saveData();
   this.reset();
   renderAll();
+
   alert("Asset added successfully!");
 });
 
@@ -703,6 +723,7 @@ document.getElementById("requestForm").addEventListener("submit", function(e) {
   saveData();
   this.reset();
   renderAll();
+
   alert("Service request submitted successfully! Request ID: " + request.id);
 });
 
@@ -718,10 +739,12 @@ function updateStatus(id, newStatus) {
 
 function statusBadge(status) {
   const className = status.replace(/\s+/g, "-");
+
   return '<span class="status ' + className + '">' +
     escapeHTML(status) + '</span>';
 }
 
+// Render assets
 function renderAssets() {
   const rows = assets.map(a => `
     <tr>
@@ -742,6 +765,7 @@ function renderAssets() {
     rows || '<tr><td colspan="7" class="empty">No asset records.</td></tr>';
 }
 
+// Render requests
 function renderRequests() {
   const rows = requests.map(r => `
     <tr>
@@ -792,6 +816,7 @@ function renderRequests() {
     `).join("") || '<tr><td colspan="8" class="empty">No request records.</td></tr>';
 }
 
+// Dashboard and summary
 function renderDashboard() {
   const pending = requests.filter(r => r.status === "Pending").length;
   const closed = requests.filter(r => r.status === "Closed").length;
@@ -826,20 +851,24 @@ function renderAll() {
 // Print report
 function printReport() {
   const reportPage = document.getElementById("reports");
-  const wasActive = reportPage.classList.contains("active");
+  const previousPage = document.querySelector(".page.active");
 
   document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
   reportPage.classList.add("active");
 
+  const restorePage = () => {
+    reportPage.classList.remove("active");
+    if (previousPage) previousPage.classList.add("active");
+    window.removeEventListener("afterprint", restorePage);
+  };
+
+  window.addEventListener("afterprint", restorePage);
   window.print();
 
-  if (!wasActive) {
-    reportPage.classList.remove("active");
-    document.getElementById("dashboard").classList.add("active");
-  }
+  setTimeout(restorePage, 1000);
 }
 
-// CSV export
+// Download CSV report
 function downloadReport() {
   const lines = [];
 
@@ -857,15 +886,22 @@ function downloadReport() {
   lines.push("");
 
   lines.push(csvRow(["ASSET INVENTORY"]));
-  lines.push(csvRow(["Asset ID","Equipment","Serial Number","Wing","Room","Employee","Status"]));
+  lines.push(csvRow([
+    "Asset ID","Equipment","Serial Number","Wing","Room","Employee","Status"
+  ]));
 
   assets.forEach(a => {
-    lines.push(csvRow([a.id,a.name,a.serial,a.wing,a.room,a.employee,a.status]));
+    lines.push(csvRow([
+      a.id,a.name,a.serial,a.wing,a.room,a.employee,a.status
+    ]));
   });
 
   lines.push("");
   lines.push(csvRow(["SERVICE REQUESTS"]));
-  lines.push(csvRow(["Request ID","Employee","Employee ID","Wing","Room","Equipment","Problem","Priority","Status","Date"]));
+  lines.push(csvRow([
+    "Request ID","Employee","Employee ID","Wing","Room",
+    "Equipment","Problem","Priority","Status","Date"
+  ]));
 
   requests.forEach(r => {
     lines.push(csvRow([
@@ -888,7 +924,7 @@ function downloadReport() {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
-// Initial page load
+// Load saved information
 renderAll();
 </script>
 
